@@ -2,47 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Desafio from '../components/Desafio.astro';
-import Dolores from '../components/Dolores.astro';
-import ComoArrancas from '../components/ComoArrancas.astro';
+import Caos from '../components/Caos.astro';
+import Cambia from '../components/Cambia.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Cliente from '../components/Cliente.astro';
 import Principio from '../components/Principio.astro';
-import CTAFooter from '../components/CTAFooter.astro';
+import Precio from '../components/Precio.astro';
+import Acceso from '../components/Acceso.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout>
   <div class="page">
     <Nav />
-    <main>
+    <main id="inicio">
       <Hero />
-      <Desafio />
-      <Dolores />
-      <ComoArrancas />
+      <Caos />
+      <Cambia />
+      <ComoFunciona />
+      <Cliente />
       <Principio />
+      <Precio />
+      <Acceso />
     </main>
+    <Footer />
   </div>
-  <CTAFooter />
 </BaseLayout>
 
 <style>
-  /* Toda la pagina va sobre el bloque oscuro (comp Landing_design). Las
-     secciones claras (Como arrancas) son tarjetas que flotan encima, no
-     cambian el fondo base. El grid cuadriculado del comp va con lineas
-     claras (sobre oscuro; las oscuras de la version clara eran invisibles).
-     Las secciones oscuras van transparentes para dejarlo pasar. */
-  .page {
-    /* flow-root contiene el margin-top del nav: sin esto ese margen colapsa
-       hacia afuera y empuja .page (con el grid) 32px para abajo. */
-    display: flow-root;
-    background-color: var(--block-dark);
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  @media (min-width: 1024px) {
-    .page {
-      background-size: 64px 64px;
-    }
-  }
+  /* clip (no hidden) para no romper los sticky de Caos y Cómo funciona. */
+  .page { overflow-x: clip; }
 </style>

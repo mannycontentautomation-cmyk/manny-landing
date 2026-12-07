@@ -1,0 +1,90 @@
+---
+// Acceso (#acceso): form + "tu agencia" que se arma mientras escribes.
+// Submit real a /api/waitlist (intent demo si marcan el checkbox). El source
+// lleva el CTA por el que llegó (data-cta, ver BaseLayout).
+---
+
+<section class="acceso" id="acceso" aria-labelledby="t-acc"><div class="wrap">
+  <div>
+    <h2 id="t-acc" class="serif dl">Pide acceso.</h2>
+    <p class="lead">El alta es guiada. Te escribimos para coordinar y ayudarte a cargar tus primeras marcas.</p>
+    <div class="tu" aria-hidden="true"><div class="quien"><span class="mono" id="ini">T</span><p><b id="ag">Tu agencia</b><span class="cap" id="con">en Manny</span></p></div><div class="marcas" id="tuyas">{Array.from({ length: 20 }, (_, i) => <i class={i < 4 ? 'on' : undefined} />)}</div></div>
+  </div>
+  <form id="form" novalidate>
+    <div class="campo"><label for="f-nombre">Cómo te llamas</label><input class="in" id="f-nombre" name="nombre" autocomplete="name"></div>
+    <div class="campo"><label for="f-email">Email de trabajo</label><input class="in" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="estado"></div>
+    <div class="campo"><label for="f-agencia">Nombre de tu agencia</label><input class="in" id="f-agencia" name="agencia" autocomplete="organization"></div>
+    <div class="campo"><label for="f-cuantas">Cuántas marcas atiendes</label><select class="in" id="f-cuantas" name="marcas"><option value="4">1 a 4</option><option value="10">5 a 10</option><option value="20">11 a 20</option><option value="20+">Más de 20</option></select></div>
+    <label class="check"><input id="f-demo" name="demo" type="checkbox">Prefiero que me muestren Manny en una demo en vivo.</label>
+    <button class="btn primary" type="submit">Pide acceso</button>
+    <p class="cap" id="estado" aria-live="polite">Te respondemos por email. Sin compromiso.</p>
+  </form>
+</div></section>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('form');
+  const fA = $<HTMLInputElement>('f-agencia'), fN = $<HTMLInputElement>('f-nombre');
+  const fC = $<HTMLSelectElement>('f-cuantas'), fE = $<HTMLInputElement>('f-email'), fD = $<HTMLInputElement>('f-demo');
+  const estado = $('estado');
+  const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+  const cuadros = (el: HTMLElement, n: number) => {
+    Array.from(el.children as HTMLCollectionOf<HTMLElement>).forEach((c, i) => {
+      c.style.transitionDelay = (i % 10) * 12 + 'ms';
+      c.classList.toggle('on', i < n);
+    });
+  };
+  function agencia() {
+    const a = fA.value.trim(), n = fN.value.trim();
+    $('ag').textContent = a || 'Tu agencia';
+    $('ini').textContent = (a || 'T')[0].toUpperCase();
+    $('con').textContent = n ? `Con ${n}, en Manny` : 'en Manny';
+    cuadros($('tuyas'), parseInt(fC.value));
+  }
+  [fA, fN].forEach((e) => e.addEventListener('input', agencia));
+  fC.addEventListener('change', agencia);
+  agencia();
+  document.querySelectorAll('[data-demo]').forEach((e) => e.addEventListener('click', () => (fD.checked = true)));
+
+  const decir = (t: string, k: '' | 'ok' | 'err' = '') => { estado.className = ('cap ' + k).trim(); estado.textContent = t; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = !!fE.value && fE.checkValidity();
+    fE.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { decir('Falta un email de trabajo válido para poder escribirte.', 'err'); fE.focus(); return; }
+
+    let via = 'direct';
+    try { via = sessionStorage.getItem('manny-cta') ?? 'direct'; } catch { /* sessionStorage bloqueado */ }
+    const demo = fD.checked, email = fE.value.trim();
+    boton.disabled = true;
+    decir('Enviando...');
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          nombre: fN.value.trim(),
+          agencia: fA.value.trim(),
+          marcas: fC.options[fC.selectedIndex].text,
+          intent: demo ? 'demo' : 'waitlist',
+          source: `acceso:${via}`,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'request_failed');
+      if (data.alreadySignedUp) decir('Ya teníamos tu pedido. Te escribimos pronto.', 'ok');
+      else decir(`Listo. Te escribimos a ${email} para coordinar ${demo ? 'la demo' : 'el alta'}.`, 'ok');
+      form.reset();
+      agencia();
+    } catch (err) {
+      decir(err instanceof Error && err.message === 'invalid_email'
+        ? 'Ese email no parece válido. Revísalo y prueba de nuevo.'
+        : 'No pudimos enviar tu pedido. Prueba de nuevo en un momento.', 'err');
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>

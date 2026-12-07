@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Manny App, dentro de la landing.
+   Tokens y piezas del design system de la app (artifact "Manny App",
+   71NTSdFSSJRRkhnFZ2adyr). Todo lo que muestra la plataforma (la app de
+   Cómo funciona, la ficha de Caos, los chips del hero, la ficha de Acceso)
+   va dentro de un elemento .mapp, así estos tokens no pisan los de la landing.
+   Diferencia con el DS: acá el mínimo es 13px (regla de la landing), donde
+   el DS usa 12px.
+   ========================================================================== */
+
+.mapp {
+  --page: #F2EFE9;
+  --surface: #FFFFFF;
+  --surface-raised: #FDFCFA;
+  --surface-subtle: #F7F5F0;
+  --surface-sunken: #EAE6DE;
+  --weekend: #FBFAF7;
+  --border: #E5E1D8;
+  --border-strong: #CBC5B9;
+  --grid-line: #EFECE5;
+  --text: #26241F;
+  --text-secondary: #5F5A51;
+  --text-tertiary: #6B6558;
+  --on-primary: #FDFCFA;
+  --primary: #4B47B8;
+  --primary-tonal: #EEEDF7;
+  --on-primary-tonal: #2F2C85;
+  --today-column: #F7F5F0;
+  --today-mark: #26241F;
+  --done: #D9F7E8;
+  --on-done: #325C4B;
+  --urgency-overdue: #A85049;
+  --urgency-soon: #D9730D;
+  --type-pieza-bg: #E0EEF2;
+  --type-pieza-fg: #064A65;
+  --type-pieza-line: #A8D3E3;
+  --type-pieza-accent: #0B87B8;
+  --type-recibido-bg: #F4E6F3;
+  --type-recibido-fg: #621572;
+  --type-recibido-line: #E0BBE6;
+  --type-recibido-accent: #9E22B8;
+  --type-pedido-bg: #CDEEEA;
+  --type-pedido-fg: #0F4A45;
+  --type-pedido-line: #9FD8D1;
+  --type-pedido-accent: #12897B;
+  --type-tarea-bg: #FDE8CE;
+  --type-tarea-fg: #634F24;
+  --type-tarea-line: #F2CC9B;
+  --type-tarea-accent: #A87A0C;
+  --type-nota-bg: #F1EEE7;
+  --type-nota-fg: #5F5A51;
+  --type-nota-line: #D3CDC1;
+  --type-nota-accent: #827B6F;
+  --type-efemeride-bg: #E5F0C4;
+  --type-efemeride-fg: #3A4A12;
+  --type-efemeride-line: #C7DB97;
+  --type-efemeride-accent: #4C8A26;
+  --type-alarma-bg: #F9EAEF;
+  --type-alarma-fg: #73274C;
+  --type-alarma-line: #EFC2D6;
+  --type-alarma-accent: #D1478B;
+  --note-team: #FDF6D8;
+  --elevation-1: 0 6px 16px rgba(25, 23, 29, 0.12);
+  --elevation-2: 0 16px 40px rgba(25, 23, 29, 0.18);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --font-sans: "Geist", system-ui, sans-serif;
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Un color por tipo de elemento: la clase fija los cuatro tonos. */
+.mapp .t-pieza { --tbg: var(--type-pieza-bg); --tacc: var(--type-pieza-accent); --tfg: var(--type-pieza-fg); --tline: var(--type-pieza-line); }
+.mapp .t-recibido { --tbg: var(--type-recibido-bg); --tacc: var(--type-recibido-accent); --tfg: var(--type-recibido-fg); --tline: var(--type-recibido-line); }
+.mapp .t-pedido { --tbg: var(--type-pedido-bg); --tacc: var(--type-pedido-accent); --tfg: var(--type-pedido-fg); --tline: var(--type-pedido-line); }
+.mapp .t-tarea { --tbg: var(--type-tarea-bg); --tacc: var(--type-tarea-accent); --tfg: var(--type-tarea-fg); --tline: var(--type-tarea-line); }
+.mapp .t-nota { --tbg: var(--type-nota-bg); --tacc: var(--type-nota-accent); --tfg: var(--type-nota-fg); --tline: var(--type-nota-line); }
+.mapp .t-efemeride { --tbg: var(--type-efemeride-bg); --tacc: var(--type-efemeride-accent); --tfg: var(--type-efemeride-fg); --tline: var(--type-efemeride-line); }
+.mapp .t-alarma { --tbg: var(--type-alarma-bg); --tacc: var(--type-alarma-accent); --tfg: var(--type-alarma-fg); --tline: var(--type-alarma-line); }
+
+/* ClientMark: cuadrada (los círculos son de los tipos). */
+.mapp .cmark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--tbg);
+  color: var(--tfg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* TypeMark: círculo sólido del tipo con su ícono en claro. */
+.mapp .tmark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--tacc);
+  color: var(--on-primary);
+}
+.mapp .tmark svg { width: 11px; height: 11px; }
+
+/* StageChip: neutro, la etapa se lee en el nombre y el glifo. */
+.mapp .stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.mapp .stage svg { flex: none; color: var(--text-secondary); }
+
+/* Avatar del equipo. */
+.mapp .avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mapp .tone-primary { background: var(--primary-tonal); color: var(--primary); }
+.mapp .tone-amber { background: var(--type-tarea-bg); color: var(--type-tarea-fg); }
+.mapp .tone-teal { background: var(--type-pedido-bg); color: var(--type-pedido-fg); }
+.mapp .tone-green { background: var(--type-efemeride-bg); color: var(--type-efemeride-fg); }
+
+/* Botones. */
+.mapp .abtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mapp .abtn-filled { background: var(--primary); color: var(--on-primary); }
+.mapp .abtn-outlined { border-color: var(--border-strong); background: var(--surface-raised); color: var(--text); }
+.mapp .abtn-done { background: var(--done); color: var(--on-done); }

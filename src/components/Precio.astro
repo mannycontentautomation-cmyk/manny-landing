@@ -1,0 +1,58 @@
+---
+// Precio: US$15 por marca de la 1 a la 4, US$10 desde la quinta. 21 en el
+// control es "más de 20". Estado inicial (8 marcas) renderizado en server.
+---
+
+<section class="precio" id="precio" aria-labelledby="t-pre"><div class="wrap">
+  <div>
+    <p class="eyebrow">Precio</p>
+    <h2 id="t-pre" class="serif dm">Pagas por marca activa, no por asiento.</h2>
+    <p class="lead">Acompañamos el crecimiento de tu agencia por menos del 3% de un fee promedio.</p>
+    <ul class="incl"><li>Usuarios ilimitados y todas las funciones.</li><li>Pausa una marca y sale del plan, sin borrar su perfil.</li></ul>
+  </div>
+  <div class="calc">
+    <div class="q"><label for="marcas">¿Cuántas marcas atiendes?</label><output class="serif" id="n" for="marcas">8</output></div>
+    <input class="range" id="marcas" type="range" min="1" max="21" value="8">
+    <div class="marcas" id="cuadros" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <i class={i < 8 ? 'on' : undefined} />)}</div>
+    <p class="cap tarifa"><span>US$15 por marca, de la 1 a la 4</span><span>US$10 desde la quinta</span></p>
+    <div class="total"><p class="serif dl" id="total"><span id="sum">US$100</span><small>al mes</small></p><p class="cap" id="cuenta">4 × US$15 + 4 × US$10</p><p class="serif dm" id="mas" hidden>Con más de 20 marcas, lo conversamos.</p></div>
+    <p class="cap" id="vivo" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  </div>
+</div></section>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const cuadros = (el: HTMLElement, n: number) => {
+    Array.from(el.children as HTMLCollectionOf<HTMLElement>).forEach((c, i) => {
+      c.style.transitionDelay = (i % 10) * 12 + 'ms';
+      c.classList.toggle('on', i < n);
+    });
+  };
+  const rango = $('marcas') as HTMLInputElement;
+  let visto = 100, raf = 0;
+  function precio() {
+    const n = +rango.value, mas = n > 20, a = Math.min(n, 4), b = Math.max(0, n - 4), meta = a * 15 + b * 10;
+    $('n').textContent = mas ? '20+' : String(n);
+    rango.style.setProperty('--f', ((n - 1) / 20) * 100 + '%');
+    cuadros($('cuadros'), Math.min(n, 20));
+    $('total').hidden = $('cuenta').hidden = mas;
+    $('mas').hidden = !mas;
+    $('cuenta').textContent = `${a} × US$15` + (b ? ` + ${b} × US$10` : '');
+    rango.setAttribute('aria-valuetext', mas ? 'Más de 20 marcas' : n + (n === 1 ? ' marca' : ' marcas'));
+    cancelAnimationFrame(raf);
+    const de = visto, t0 = performance.now();
+    const paso = (t: number) => {
+      const k = quieto ? 1 : clamp((t - t0) / 320);
+      visto = Math.round(de + (meta - de) * (1 - Math.pow(1 - k, 3)));
+      $('sum').textContent = 'US$' + visto;
+      if (k < 1) raf = requestAnimationFrame(paso);
+    };
+    if (!mas) raf = requestAnimationFrame(paso);
+    return mas ? 'Con más de 20 marcas, lo conversamos.' : `US$${meta} al mes`;
+  }
+  rango.addEventListener('input', precio);
+  rango.addEventListener('change', () => ($('vivo').textContent = precio()));
+  precio();
+</script>

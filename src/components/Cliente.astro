@@ -1,0 +1,345 @@
+---
+// Screen 4b · la vista del cliente (#cliente). Lo que ve el cliente de la
+// agencia cuando abre el link (artifact "Manny · Vista del cliente",
+// RkiY8Cj4XMPY8hcSF4sLJL): Para revisar, Pedidos, Lo que sabemos de ti,
+// con el logo y el color de la agencia.
+// Izquierda: las tres secciones como pestañas. Derecha: un celular (design
+// system de la app, clase .mapp) que cambia de pantalla según la pestaña.
+// Sin JS queda la primera pantalla.
+const tabs = [
+  {
+    k: 'revisar',
+    h: 'Para revisar',
+    p: 'Tu cliente ve cada pieza con la fecha para revisarla. Aprueba o pide un cambio desde el celular, y tú te enteras en el momento.',
+  },
+  {
+    k: 'pedidos',
+    h: 'Pedidos',
+    p: 'Centraliza sus pedidos en la plataforma, nada se pierde.',
+  },
+  {
+    k: 'perfil',
+    h: 'Lo que sabemos de ti',
+    p: 'Tu cliente y tú hablan el mismo idioma. Todo lo que sabes de ellos y lo que quieren que sepas está escrito, visible y siempre disponible para editar.',
+  },
+];
+const check = '<path d="m5 12 5 5 9-10"/>';
+---
+
+<section id="cliente" class="cliente" aria-labelledby="cliente-t">
+  <div class="wrap cliente-grid">
+    <div class="cliente-copy">
+      <p class="eyebrow">La vista del cliente</p>
+      <h2 id="cliente-t" class="serif dm cliente-h2">Tu cliente también tiene su lugar.</h2>
+      <p class="lead cliente-sub">
+        Desde un solo link, tu cliente puede aprobar, pedir cambios, responder tus dudas y mantener la información de su marca actualizada.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Secciones de la vista del cliente">
+        {tabs.map((t, i) => (
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id={`ct-${t.k}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls="cliente-phone"
+            data-i={i}
+          >
+            <span class="tab-n" aria-hidden="true">{i + 1}</span>
+            <span class="tab-txt"><b>{t.h}</b><span>{t.p}</span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone" id="cliente-phone" role="tabpanel" aria-labelledby="ct-revisar">
+        <div class="screen mapp" aria-hidden="true">
+          <div class="cv-top">
+            <span class="alogo">TA</span>
+            <b>Tu agencia</b>
+            <span class="cmark cv-lola">L</span>
+          </div>
+          <div class="cv-body">
+            <p class="cv-hi">Hola, Lola</p>
+            <p class="cv-sum">Tienes 2 piezas para revisar y 1 pedido nuestro para responder.</p>
+
+            <div class="cv-tabs">
+              <span class="cv-tab t-pieza is-on" data-s="0">Para revisar <i>2</i></span>
+              <span class="cv-tab t-recibido" data-s="1">Pedidos <i>1</i></span>
+              <span class="cv-tab t-nota" data-s="2">Tu perfil</span>
+            </div>
+
+            <!-- 1 · Para revisar -->
+            <div class="cv-screen is-on" data-s="0">
+              <article class="rcard">
+                <div class="rimg">
+                  <span class="cstate cv-rev">
+                    <svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V1.75A6.25 6.25 0 1 1 1.75 8z" fill="currentColor"/></svg>
+                    Para revisar
+                  </span>
+                  <p>Pan de nuez. Viernes.</p>
+                </div>
+                <div class="rbody">
+                  <p class="meta">Carrusel · Instagram · sale el vie 11</p>
+                  <p class="rt">Pan de nuez</p>
+                  <p class="due">Revísala antes del mié 9</p>
+                  <p class="rtxt">Llegó el pan de nuez. Sale los viernes, a la mañana, en los dos locales.</p>
+                  <div class="ractions">
+                    <span class="abtn abtn-outlined">Pedir cambio</span>
+                    <span class="abtn abtn-filled">Aprobar</span>
+                  </div>
+                </div>
+              </article>
+              <p class="cv-h">Lo que ya respondiste</p>
+              <div class="done-row">
+                <span class="cv-mini" style="background:var(--blush)"></span>
+                <div><b>Masa madre</b><span>Aprobada · mié 2</span></div>
+              </div>
+            </div>
+
+            <!-- 2 · Pedidos -->
+            <div class="cv-screen" data-s="1">
+              <p class="cv-h">Te pedimos</p>
+              <article class="ask t-pedido">
+                <span class="tmark lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg></span>
+                <div>
+                  <b>Fotos del local nuevo</b>
+                  <span>Te lo pedimos hace 3 días</span>
+                </div>
+                <span class="abtn abtn-tonal">Responder</span>
+              </article>
+              <p class="cv-h">Tus pedidos</p>
+              <div class="notes">
+                <div class="rnote rec">
+                  <span class="pin"></span>
+                  <p>Una historia para avisar que el 24 cerramos.</p>
+                  <span class="st"><i></i>Recibido</span>
+                </div>
+                <div class="rnote pro">
+                  <span class="pin"></span>
+                  <p>Promo de roscas para Reyes.</p>
+                  <span class="conv">Lo convertimos en una pieza para el lun 4</span>
+                  <span class="st"><i></i>En proceso</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 · Lo que sabemos de ti -->
+            <div class="cv-screen" data-s="2">
+              <p class="cv-intro">Esto es lo que tenemos en cuenta para armar tus piezas. Si algo cambió, corrígelo.</p>
+              <article class="pcard">
+                <div class="cv-ph"><b>Tu negocio</b><span class="edit">Editar</span></div>
+                <p>Panadería de barrio con dos locales. Abre de lunes a sábado desde las 7.</p>
+              </article>
+              <article class="pcard">
+                <div class="cv-ph"><b>Cómo hablas</b><span class="edit">Editar</span></div>
+                <p>Cercano, de barrio, con humor suave. Nunca "artesanal".</p>
+              </article>
+              <article class="pcard">
+                <div class="cv-ph"><b>Fechas importantes</b><span class="edit">Editar</span></div>
+                <p>Cerrado el 24 a la tarde y el 25 de diciembre.</p>
+                <span class="changed">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" set:html={check} />
+                  Editado hoy · tu agencia ya lo sabe
+                </span>
+              </article>
+            </div>
+
+            <p class="cv-foot">Tu agencia trabaja con Manny</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cliente { padding-block: var(--band); }
+  .cliente-grid { display: grid; gap: 56px; }
+  @media (min-width: 1000px) {
+    .cliente-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: 80px; align-items: center; }
+  }
+  .cliente-h2 { max-width: 12em; }
+  .cliente-sub { margin-top: 16px; max-width: 28em; }
+
+  .tabs { margin-top: 40px; display: grid; gap: 8px; max-width: 34em; }
+  .tab {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .tab:hover { background: var(--raised); }
+  .tab[aria-selected="true"] { background: var(--raised); border-color: var(--line); }
+  .tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .tab-n {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 0.9;
+    font-weight: 260;
+    font-variation-settings: "SOFT" 100;
+    color: var(--line);
+    transition: color 0.3s;
+  }
+  .tab[aria-selected="true"] .tab-n { color: var(--brand); }
+  .tab-txt b { display: block; font-size: 19px; line-height: 1.3; font-weight: 600; }
+  .tab-txt span { display: block; margin-top: 4px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+
+  /* ---------- El celular ---------- */
+  .phone-col { display: flex; justify-content: center; }
+  .phone {
+    width: min(360px, 100%);
+    height: 720px;
+    padding: 10px;
+    border-radius: 48px;
+    background: #16151C;
+    box-shadow: 0 50px 90px -50px rgba(22, 21, 28, 0.55);
+  }
+  .screen {
+    /* El color de la agencia reemplaza al acento (como BrandScope en la app). */
+    --primary: #1E6FD9;
+    --primary-tonal: #E7F0FC;
+    --on-primary-tonal: #124A93;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .screen p { margin: 0; }
+  .cv-top {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+  .cv-top b { font-size: 15px; font-weight: 500; }
+  .cv-top .cmark { margin-left: auto; width: 28px; height: 28px; font-size: 13px; background: var(--sage); color: var(--ink); }
+  .alogo {
+    display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 7px;
+    border-radius: var(--radius-sm); background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 500;
+  }
+  .cv-body { flex: 1; min-height: 0; overflow: hidden; padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+  .cv-hi { font-size: 24px; line-height: 32px; }
+  .cv-sum { margin-top: -8px !important; color: var(--text-secondary); }
+
+  .cv-tabs { display: flex; gap: 6px; }
+  .cv-tab {
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--surface-raised);
+    font-size: 13px; font-weight: 500; color: var(--text-secondary); white-space: nowrap;
+  }
+  .cv-tab i {
+    font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-full);
+    background: var(--tfg); color: var(--on-primary); font-size: 13px; line-height: 18px; text-align: center;
+  }
+  .cv-tab.is-on { background: color-mix(in srgb, var(--tbg) 60%, var(--surface-raised)); border-color: var(--tline); color: var(--text); box-shadow: inset 0 -2px 0 var(--tacc); }
+
+  .cv-screen { display: none; flex-direction: column; gap: 10px; }
+  .cv-screen.is-on { display: flex; animation: cv-in 0.35s ease-out; }
+  @keyframes cv-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cv-screen.is-on { animation: none; } }
+  .cv-h { font-size: 14px; font-weight: 500; margin-top: 2px !important; }
+  .cv-intro { color: var(--text-secondary); }
+
+  /* ReviewCard */
+  .rcard { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-raised); overflow: hidden; }
+  .rimg { position: relative; height: 150px; background: linear-gradient(transparent 35%, rgb(22 21 28 / 0.6)), var(--sage) url(/assets/pan-de-nuez.webp) center 40% / cover; padding: 44px 16px 14px; display: flex; align-items: flex-end; }
+  .rimg p { font-family: var(--serif); font-weight: 260; font-variation-settings: "SOFT" 100; font-size: 28px; line-height: 1.05; color: #fff; }
+  .cstate {
+    position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+    border-radius: var(--radius-full); font-size: 13px; line-height: 18px; font-weight: 500; box-shadow: var(--elevation-1);
+  }
+  .cstate.cv-rev { background: var(--primary); color: var(--on-primary); }
+  .rbody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .meta { font-size: 13px; line-height: 16px; color: var(--text-secondary); }
+  .rt { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .due { font-size: 13px; line-height: 16px; font-weight: 500; }
+  .rtxt { margin-top: 2px !important; }
+  .ractions { display: flex; gap: 8px; margin-top: 8px; }
+  .ractions .abtn { flex: 1; height: 40px; }
+  .abtn-tonal { background: var(--primary-tonal); color: var(--on-primary-tonal); }
+  .done-row { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-raised); opacity: 0.75; }
+  .done-row .cv-mini { width: 36px; height: 36px; border-radius: var(--radius-sm); flex: none; }
+  .done-row b { display: block; font-weight: 500; }
+  .done-row span { font-size: 13px; line-height: 16px; color: var(--on-done); }
+
+  /* Pedidos */
+  .ask { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-raised); }
+  .ask > div { flex: 1; min-width: 0; }
+  .ask b { display: block; font-weight: 500; }
+  .ask span:not(.tmark):not(.abtn) { font-size: 13px; line-height: 16px; color: var(--text-secondary); }
+  .tmark.lg { width: 28px; height: 28px; }
+  .tmark.lg svg { width: 15px; height: 15px; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 2px 0; }
+  .rnote {
+    position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 18px 12px 12px;
+    box-shadow: 0 1px 2px rgba(25, 23, 29, 0.08), 0 8px 18px rgba(25, 23, 29, 0.08); font-size: 14px; line-height: 19px; font-weight: 500;
+  }
+  .rnote.rec { background: #FDF6D8; --dot: #C9A227; transform: rotate(-1.5deg); }
+  .rnote.pro { background: #ECEBF6; --dot: var(--primary); transform: rotate(1.5deg); }
+  .pin { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--text-secondary); box-shadow: 0 2px 3px rgba(25, 23, 29, 0.25); }
+  .conv { font-size: 13px; line-height: 16px; color: var(--primary); }
+  .st { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 16px; }
+  .st i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+
+  /* Perfil */
+  .pcard { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-raised); }
+  .cv-ph { display: flex; justify-content: space-between; align-items: center; }
+  .cv-ph b { font-weight: 500; }
+  .edit { font-size: 13px; font-weight: 500; color: var(--primary); }
+  .changed { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 16px; color: var(--on-done); }
+
+  .cv-foot { margin-top: auto !important; text-align: center; font-size: 13px; color: var(--text-tertiary); }
+
+  @media (max-width: 420px) {
+    .phone { height: 680px; border-radius: 42px; padding: 8px; }
+    .screen { border-radius: 34px; }
+    .cv-tab { padding: 0 8px; }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.cliente .tab'));
+  const phone = document.getElementById('cliente-phone');
+  const screens = Array.from(document.querySelectorAll<HTMLElement>('.cliente .cv-screen'));
+  const pills = Array.from(document.querySelectorAll<HTMLElement>('.cliente .cv-tab'));
+
+  const show = (i: number, focus = false) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    screens.forEach((s, j) => s.classList.toggle('is-on', j === i));
+    pills.forEach((p, j) => p.classList.toggle('is-on', j === i));
+    phone?.setAttribute('aria-labelledby', tabs[i].id);
+    if (focus) tabs[i].focus();
+  };
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+  if (tabs.length) show(0);
+</script>

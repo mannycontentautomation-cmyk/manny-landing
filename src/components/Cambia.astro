@@ -1,0 +1,72 @@
+---
+// Cambia: cuatro cosas que dejan de pasar. Cada una se tacha y su pedazo de
+// app se ordena. Ancho (>=1100px): acordeón que avanza solo cada 4,2 s, se
+// frena con el mouse y se corta al elegir. Angosto: todo abierto, cada una se
+// tacha al entrar. Sin JS: todo abierto y resuelto.
+---
+
+<section class="cambia" aria-labelledby="t-cambia"><div class="wrap">
+  <h2 id="t-cambia" class="serif dm">Cuatro cosas que dejan de pasar el día que entras.</h2>
+  <ul class="casos" id="casos">
+    <li class="caso on ya"><h3><button type="button" class="serif" aria-expanded="true"><span class="tacha">Tu trabajo está repartido en demasiadas herramientas.</span></button></h3><div class="det2"><p class="sol"><strong>Manny junta el proceso completo</strong> en una sola plataforma.</p><div class="fr ma" aria-hidden="true"><div class="fi" style="--dx:10;--dr:-3;--i:0"><span class="tm t-pieza" style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><p><b>Pan de nuez</b><small><span class="cm t-sage" style="width:18px;height:18px">L</span>Lola Panadería</small></p><span class="fe">Sale el vie 11<i class="u soon"></i></span></div><div class="fi" style="--dx:-8;--dr:4;--i:1"><span class="tm t-tarea" style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 12l3 3 5-6"/></svg></span><p><b>Fotos del vivero</b><small><span class="cm t-pieza" style="width:18px;height:18px">V</span>Vivero Sauce</small></p><span class="fe">Vence hoy<i class="u soon"></i></span></div><div class="fi" style="--dx:16;--dr:-5;--i:2"><span class="tm t-recibido" style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5 M5 5h14l2 8v6H3v-6z"/></svg></span><p><b>Cambio de horario</b><small><span class="cm t-recibido" style="width:18px;height:18px">N</span>Estudio Norte</small></p><span class="fe">Llegó hoy<i class="u later"></i></span></div><div class="fi" style="--dx:-4;--dr:3;--i:3"><span class="tm t-pedido" style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M21 3L10 14 M21 3l-6 18-4-8-8-4z"/></svg></span><p><b>Afiche de verano</b><small><span class="cm t-pieza" style="width:18px;height:18px">V</span>Vivero Sauce</small></p><span class="fe">Mar 15<i class="u later"></i></span></div><div class="fi" style="--dx:12;--dr:-3;--i:4"><span class="tm t-pieza" style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><p><b>Pan dulce</b><small><span class="cm t-sage" style="width:18px;height:18px">L</span>Lola Panadería</small></p><span class="fe">Vie 18<i class="u later"></i></span></div></div></div></li>
+    <li class="caso"><h3><button type="button" class="serif" aria-expanded="false"><span class="tacha">La información estratégica de las cuentas está dispersa.</span></button></h3><div class="det2"><p class="sol"><strong>El perfil de cada marca</strong> guarda identidad, tono y estrategia. Se carga una vez y se afina con cada aprobación.</p><div class="fr ma" aria-hidden="true"><div class="fi" style="--dx:10;--dr:-3;--i:0"><span class="cm t-sage" style="width:36px;height:36px">L</span><p><b>Lola Panadería</b><small>Panadería de barrio, 2 locales</small></p><span class="perfil"><svg width="20" height="20" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle class="v" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/></svg><span>Perfil </span>90%</span></div><div class="fi" style="--dx:-8;--dr:4;--i:1"><p><small>Tono</small>Cercano, con humor suave.</p></div><div class="fi" style="--dx:16;--dr:-5;--i:2"><p><small>Audiencia</small>Vecinos que compran para el fin de semana.</p></div><div class="fi" style="--dx:-4;--dr:3;--i:3"><p><small>No decir</small>"Artesanal". Precios en historias.</p></div></div></div></li>
+    <li class="caso"><h3><button type="button" class="serif" aria-expanded="false"><span class="tacha">El feedback llega por un mensaje, un mail y una llamada al mismo tiempo.</span></button></h3><div class="det2"><p class="sol">Audios, chats y capturas se vuelven <strong>un solo link</strong> donde tu cliente mira, comenta y aprueba. Todo queda registrado.</p><div class="fr ma" aria-hidden="true"><div class="fi" style="--dx:10;--dr:-3;--i:0"><span class="mini"></span><p><b>Pan de nuez</b><small>Carrusel · Instagram</small></p></div><div class="fi" style="--dx:-8;--dr:4;--i:1"><span class="av t-sage">L</span><p><b>Lola</b> <small class="q2">mié 9, 17:05</small><br>Me encanta. ¿Va el horario en la última?</p></div><div class="fi" style="--dx:16;--dr:-5;--i:2"><span class="av t-pri">M</span><p><b>Mara</b> <small class="q2">mié 9, 17:30</small><br>Listo, lo agregamos en el cuarto slide.</p></div><div class="fi" style="--dx:-4;--dr:3;--i:3"><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><p><b>Lola aprobó la pieza</b><small>mié 9, 18:42</small></p></div></div></div></li>
+    <li class="caso"><h3><button type="button" class="serif" aria-expanded="false"><span class="tacha">Los pedidos a producción están siempre incompletos.</span></button></h3><div class="det2"><p class="sol">Del calendario aprobado, <strong>Manny arma los pedidos completos</strong>: textos, formatos, referencias y contexto. Quien diseña arranca sin preguntar más.</p><div class="fr ma" aria-hidden="true"><div class="fi" style="--dx:10;--dr:-3;--i:0"><span class="tm t-pedido" style="width:32px;height:32px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24"><path d="M21 3L10 14 M21 3l-6 18-4-8-8-4z"/></svg></span><p><b>Pan de nuez</b><small>Le toca a Leo · para el mié 9</small></p></div><div class="fi" style="--dx:-8;--dr:4;--i:1"><p><b>Textos</b> <small class="q2">4 láminas</small><br><span class="v1">La masa. El horno. La nuez. Viernes, en el local.</span></p><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div><div class="fi" style="--dx:16;--dr:-5;--i:2"><p><b>Formato</b> <small class="q2">carrusel</small><br><span class="v1">1080 × 1350</span></p><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div><div class="fi" style="--dx:-4;--dr:3;--i:3"><p><b>Referencias</b> <small class="q2">3 fotos</small><br><span class="v1">Manos amasando, luz de mañana.</span></p><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div><div class="fi" style="--dx:12;--dr:-3;--i:4"><p><b>Contexto</b> <small class="q2">del perfil</small><br><span class="v1">Lanzamiento. Sin precio en el posteo.</span></p><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div></div></div></li>
+  </ul>
+</div></section>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const casos = Array.from(document.querySelectorAll<HTMLElement>('.caso'));
+  const lista = document.getElementById('casos')!;
+  const ancho = matchMedia('(min-width: 1100px)');
+  let turno: number | undefined;
+  let encima = false, visible = false, eligio = false;
+  const actual = () => casos.findIndex((c) => c.classList.contains('on'));
+  const abrir = (i: number) => casos.forEach((c, j) => {
+    c.classList.toggle('on', i === j);
+    if (i === j) c.classList.add('ya');
+    c.querySelector('button')!.setAttribute('aria-expanded', String(i === j));
+  });
+  const seguir = () => {
+    clearTimeout(turno);
+    if (ancho.matches && visible && !encima && !quieto && !eligio && actual() < 3)
+      turno = window.setTimeout(() => { abrir(actual() + 1); seguir(); }, 4200);
+  };
+  const elegir = (i: number) => { eligio = true; clearTimeout(turno); abrir(i); };
+  const modo = () => {
+    casos.forEach((c, i) => {
+      const b = c.querySelector('button')!;
+      b.disabled = !ancho.matches;
+      b.setAttribute('aria-expanded', String(!ancho.matches || i === actual()));
+    });
+    seguir();
+  };
+  if (quieto) casos.forEach((c) => c.classList.add('ya'));
+  else casos[0].classList.remove('ya');
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && ancho.matches) casos[actual()].classList.add('ya');
+    seguir();
+  }, { threshold: 0.55 }).observe(lista);
+  const entra = new IntersectionObserver(
+    (es) => es.forEach((e) => { if (e.isIntersecting && !ancho.matches) e.target.classList.add('ya'); }),
+    { rootMargin: '0px 0px -45% 0px' },
+  );
+  casos.forEach((c, i) => {
+    entra.observe(c);
+    c.querySelector('button')!.addEventListener('click', () => elegir(i));
+    let espera: number | undefined;
+    c.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && ancho.matches) espera = window.setTimeout(() => { if (i !== actual()) elegir(i); }, 120);
+    });
+    c.addEventListener('pointerleave', () => clearTimeout(espera));
+  });
+  const pausa = (v: boolean) => () => { encima = v; seguir(); };
+  lista.addEventListener('pointerenter', pausa(true));
+  lista.addEventListener('pointerleave', pausa(false));
+  lista.addEventListener('focusin', pausa(true));
+  lista.addEventListener('focusout', pausa(false));
+  ancho.addEventListener('change', modo);
+  modo();
+</script>

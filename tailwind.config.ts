@@ -5,34 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
-          hover: 'var(--primary-hover)',
-          active: 'var(--primary-active)',
-          light: 'var(--primary-light)',
-        },
-        muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
-        },
-        decor: {
-          yellow: 'var(--decor-yellow)',
-          green: 'var(--decor-green)',
-          blue: 'var(--decor-blue)',
-          pink: 'var(--decor-pink)',
-        },
-        border: 'var(--border)',
+        paper: 'var(--paper)',
+        raised: 'var(--raised)',
+        sunken: 'var(--sunken)',
+        ink: { DEFAULT: 'var(--ink)', muted: 'var(--ink-muted)' },
+        line: { DEFAULT: 'var(--line)', strong: 'var(--line-strong)' },
+        brand: { DEFAULT: 'var(--brand)', hover: 'var(--brand-hover)', tint: 'var(--brand-tint)' },
+        sun: 'var(--sun)',
+        blush: 'var(--blush)',
+        sage: 'var(--sage)',
       },
       fontFamily: {
-        sans: ['var(--font-body)', 'sans-serif'],
-        display: ['var(--font-display)', 'sans-serif'],
-      },
-      maxWidth: {
-        content: 'var(--max-width)',
-        prose: 'var(--content-max-width)',
+        sans: ['var(--f-body)', 'sans-serif'],
+        display: ['var(--f-display)', 'serif'],
       },
     },
   },

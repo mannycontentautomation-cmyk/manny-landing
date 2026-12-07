@@ -32,7 +32,7 @@ function confirmationEmail(intent: Intent): { subject: string; html: string; tex
 
 Gracias por querer ver Manny en vivo. Te escribimos en los próximos días para coordinar día y horario.
 
-Si preferís, respondé este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
+Si prefieres, responde este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
 
 Hablamos pronto,
 El equipo de Manny
@@ -70,7 +70,7 @@ manny.tools`;
             </tr>
             <tr>
               <td style="padding-bottom:32px;font-size:16px;line-height:1.55;color:#19171D;">
-                Si preferís, respondé este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
+                Si prefieres, responde este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
               </td>
             </tr>
             <tr>
@@ -90,13 +90,13 @@ manny.tools`;
     return { subject, html, text };
   }
 
-  const subject = 'Ya estás en la lista de Manny';
+  const subject = 'Recibimos tu pedido de acceso a Manny';
 
   const text = `¡Hola!
 
-Te avisamos en cuanto te toque entrar a Manny. Mientras tanto seguimos terminando los últimos detalles.
+El alta a Manny es guiada. Te escribimos en los próximos días para coordinar y ayudarte a cargar tus primeras marcas.
 
-Si querés contarnos en qué agencia trabajás o qué te trajo acá, respondé este mail. Lo leemos nosotros.
+Si quieres contarnos cómo trabaja tu agencia hoy, responde este mail. Lo leemos nosotros.
 
 Hablamos pronto,
 El equipo de Manny
@@ -123,18 +123,18 @@ manny.tools`;
             <tr>
               <td style="padding-bottom:24px;">
                 <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.1;font-weight:500;color:#19171D;letter-spacing:-0.02em;">
-                  Ya estás en <span style="color:#4427FF;font-style:italic;">la lista</span>.
+                  Recibimos tu <span style="color:#4427FF;font-style:italic;">pedido</span>.
                 </h1>
               </td>
             </tr>
             <tr>
               <td style="padding-bottom:16px;font-size:16px;line-height:1.55;color:#19171D;">
-                Te avisamos en cuanto te toque entrar a Manny. Mientras tanto seguimos terminando los últimos detalles.
+                El alta a Manny es guiada. Te escribimos en los próximos días para coordinar y ayudarte a cargar tus primeras marcas.
               </td>
             </tr>
             <tr>
               <td style="padding-bottom:32px;font-size:16px;line-height:1.55;color:#19171D;">
-                Si querés contarnos en qué agencia trabajás o qué te trajo acá, respondé este mail. Lo leemos nosotros.
+                Si quieres contarnos cómo trabaja tu agencia hoy, responde este mail. Lo leemos nosotros.
               </td>
             </tr>
             <tr>
@@ -160,10 +160,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const body = (req.body ?? {}) as { email?: unknown; source?: unknown; intent?: unknown };
+  const body = (req.body ?? {}) as {
+    email?: unknown;
+    source?: unknown;
+    intent?: unknown;
+    nombre?: unknown;
+    agencia?: unknown;
+    marcas?: unknown;
+  };
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const intent: Intent = body.intent === 'demo' ? 'demo' : 'waitlist';
   const rawSource = typeof body.source === 'string' ? body.source : 'landing';
+  // Campos opcionales del form de acceso (v6). No van a la tabla (el schema
+  // no los tiene): viajan en el aviso interno y en el contacto de Resend.
+  const field = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 120) : '');
+  const nombre = field(body.nombre);
+  const agencia = field(body.agencia);
+  const marcas = field(body.marcas);
   // El intent viaja dentro de source para no tocar el schema de la tabla.
   const source = `${intent === 'demo' ? 'demo+' : ''}${rawSource}`.slice(0, 64);
 
@@ -194,8 +207,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Aviso interno en TODA alta (no solo demo): es el registro a prueba de
   // pausas. Si la DB no guardó, este mail es el único rastro de la persona.
   const notifyTeam = async () => {
-    const label = intent === 'demo' ? 'Pedido de demo en vivo' : 'Nueva alta en la lista';
-    const action = intent === 'demo' ? 'pidió una demo en vivo' : 'se sumó a la lista';
+    const label = intent === 'demo' ? 'Pedido de demo en vivo' : 'Nuevo pedido de acceso';
+    const action = intent === 'demo' ? 'pidió una demo en vivo' : 'pidió acceso';
     const dbLine =
       dbStatus === 'failed'
         ? '\n\n⚠️ La DB no guardó esta alta (Supabase pausado o caído). Este mail es el único registro.'
@@ -207,7 +220,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         from: RESEND_FROM_EMAIL,
         to: TEAM_INBOX,
         subject: `${label}: ${email}`,
-        text: `${email} ${action} desde la landing.\n\nsource: ${source}\nuser-agent: ${userAgent}${dbLine}`,
+        text: `${email} ${action} desde la landing.\n\nnombre: ${nombre || '-'}\nagencia: ${agencia || '-'}\nmarcas: ${marcas || '-'}\nsource: ${source}\nuser-agent: ${userAgent}${dbLine}`,
       });
     } catch (err) {
       console.error('[waitlist] team notification failed', err);
@@ -218,7 +231,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Segunda copia durable de la lista, independiente de Supabase.
   try {
-    await resend.contacts.create({ email, unsubscribed: false });
+    await resend.contacts.create({ email, firstName: nombre || undefined, unsubscribed: false });
   } catch (err) {
     console.error('[waitlist] resend contact create failed', err);
   }

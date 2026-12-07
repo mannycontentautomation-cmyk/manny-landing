@@ -1,45 +1,87 @@
 ---
-// El principio (cierre de confianza): el flex humano antes del CTA final.
+// Principio: la hoja en blanco se escribe. El titular aparece letra por letra
+// con el scroll. Debajo, cuatro borradores de la app (campaña, calendario,
+// textos, pedido a diseño) en líneas grises. Al verlos enteros, la chispa
+// gira, "Manny está escribiendo" titila y a los 3 s se escribe el texto; abajo
+// pasa a "Propuesta de Manny". Al subir de nuevo se deshace.
+// Sin JS / reduced-motion: titular completo y borradores escritos.
+const chispa = '<path d="M12 3c.7 4.6 3.4 7.3 8 8-4.6.7-7.3 3.4-8 8-.7-4.6-3.4-7.3-8-8 4.6-.7 7.3-3.4 8-8z"/>';
+const props = [
+  { k: 'Campaña', t: 't-efemeride', ic: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>' },
+  { k: 'Calendario', t: 't-pieza', ic: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>' },
+  { k: 'Textos', t: 't-tarea', ic: '<path d="M5 6h14M12 6v13M9 19h6"/>' },
+  { k: 'Pedido a diseño', t: 't-pedido', ic: '<path d="M21 3L10 14M21 3l-6 18-4-8-8-4z"/>' },
+];
 ---
 
-<section class="principio">
-  <div class="section-wrap">
-    <h2 class="principio-text">
-      Las decisiones son de tu equipo.
-      <br />
-      <span class="italic-accent-light">Manny las ordena.</span>
-    </h2>
-  </div>
-</section>
+<section class="principio" aria-labelledby="t-pri"><div class="wrap">
+  <h2 id="t-pri" class="serif dl"><b>Las decisiones son de tu equipo. </b><b>Manny te saca de la hoja en blanco.</b></h2>
+  <p class="lead">Manny arma la campaña, el calendario, los textos de cada pieza y los pedidos a diseño a partir del perfil de cada marca. Elegir, editar y aprobar es tarea de tu equipo.</p>
+  <ul class="props" id="props">
+    {props.map((p, i) => (
+      <li class="prop ma" style={`--i:${i}`}>
+        <p class="pk">
+          <span class={`tm ${p.t}`} style="width:24px;height:24px"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" set:html={p.ic} /></span>
+          <b>{p.k}</b>
+        </p>
+        <div class="pc">
+          <span class="sk" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="tx">
+            {i === 0 && <><b>Fiestas en el barrio</b><span>Diciembre, horneado para compartir. Tres momentos: pan dulce, Navidad y fin de año.</span></>}
+            {i === 1 && <><b>12 piezas en diciembre</b><span class="cpls">
+              <span class="cpl t-pieza"><b>Pan de nuez</b><small>vie 11</small></span>
+              <span class="cpl t-pieza"><b>Pan dulce</b><small>vie 18</small></span>
+              <span class="cpl t-efemeride"><b>Navidad</b><small>vie 25</small></span>
+            </span></>}
+            {i === 2 && <><b>Pan de nuez</b><span>Viernes, pan de nuez. Sale del horno a la mañana.</span></>}
+            {i === 3 && <><b>Pan de nuez · Carrusel</b><span>4 láminas, 1080 × 1350. 3 fotos del obrador. Sin precio en el posteo.</span></>}
+          </div>
+        </div>
+        <p class="pm"><span class="esc" aria-hidden="true"><span class="chispa"><svg viewBox="0 0 24 24" set:html={chispa} /></span>Manny está escribiendo…</span><span class="lis"><span class="chispa" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={chispa} /></span>Propuesta de Manny</span></p>
+      </li>
+    ))}
+  </ul>
+</div></section>
 
-<style>
-  /* El gap visible ARRIBA de la frase = padding-bottom de .arrancas +
-     padding-top de aca (se suman). Abajo solo esta este padding-bottom. Para
-     igualar, el padding-bottom incluye tambien el de .arrancas. */
-  .principio {
-    padding-top: var(--space-24);
-    padding-bottom: calc(var(--space-24) + var(--space-16));
-  }
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const pri = document.getElementById('t-pri')!;
+  pri.setAttribute('aria-label', pri.textContent!.replace(/\s+/g, ' ').trim());
+  pri.querySelectorAll('b').forEach((b) => {
+    b.innerHTML = b.textContent!.trim().split(' ')
+      .map((w) => '<span aria-hidden="true">' + [...w].map((c) => `<i>${c}</i>`).join('') + '</span>').join(' ') + ' ';
+  });
+  const letras = Array.from(pri.querySelectorAll('i'));
+  const props = Array.from(document.querySelectorAll<HTMLElement>('.prop'));
+  let pedido = false;
+  const cuadro = () => {
+    pedido = false;
+    const vh = innerHeight, b = pri.getBoundingClientRect();
+    const q = quieto ? 1 : clamp((vh * 0.86 - b.top) / (vh * 0.5));
+    const van = Math.ceil(q * letras.length);
+    letras.forEach((s, i) => { s.classList.toggle('on', i < van); s.classList.toggle('cur', i === van - 1 && van < letras.length); });
+  };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(cuadro); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  cuadro();
 
-  @media (min-width: 1024px) {
-    .principio {
-      padding-top: var(--space-30);
-      padding-bottom: calc(var(--space-30) + var(--space-20));
-    }
+  // Borradores. Cuando la fila entra entera en pantalla: la chispa gira,
+  // "Manny está escribiendo" titila y a los 3 s se escribe el texto.
+  // Si se vuelve a subir (queda por debajo de la pantalla), se deshace.
+  const timers = new Map<HTMLElement, number>();
+  const columna = (c: HTMLElement) => props.filter((o) => o.offsetTop === c.offsetTop).indexOf(c);
+  const reset = (c: HTMLElement) => { clearTimeout(timers.get(c)); c.classList.remove('escribe', 'listo'); };
+  if (quieto) props.forEach((c) => c.classList.add('listo'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const c = e.target as HTMLElement;
+      if (e.intersectionRatio >= 0.98 && !c.classList.contains('escribe') && !c.classList.contains('listo')) {
+        c.classList.add('escribe');
+        timers.set(c, window.setTimeout(() => { c.classList.remove('escribe'); c.classList.add('listo'); }, 3000 + columna(c) * 400));
+      } else if (!e.isIntersecting && e.boundingClientRect.top > 0) reset(c);
+    }), { threshold: [0, 0.98] });
+    props.forEach((c) => io.observe(c));
   }
-
-  .principio-text {
-    font-family: var(--font-display);
-    font-size: var(--text-h2);
-    line-height: var(--leading-h2);
-    letter-spacing: var(--tracking-h2);
-    font-weight: 500;
-    /* Blanco: la pagina v5 es oscura (antes usaba --foreground y quedaba
-       invisible sobre el bloque). */
-    color: #FFFFFF;
-    text-wrap: balance;
-    text-align: center;
-    margin: 0 auto;
-    max-width: 900px;
-  }
-</style>
+</script>
