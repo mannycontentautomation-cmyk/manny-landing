@@ -200,6 +200,11 @@ button { font: inherit; color: inherit; }
 .js .caso:not(.ya) .hecho { scale: 0; }
 .js .caso:not(.ya) .perfil .v { stroke-dasharray: 0 100; }
 .caso button:disabled { color: inherit; cursor: default; }
+/* Avance automático: una barra en la tarjeta abierta marca cuándo se abre la siguiente */
+@keyframes turno { from { transform: scaleX(0); } }
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .js .casos.corre .caso.on::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; background: var(--brand); transform-origin: left; animation: turno 4.2s linear both; }
+}
 @media (max-width: 1099px) { .caso { padding-bottom: 24px; } .js .caso.ya { background: var(--tint); } .fi:nth-child(n+5) { display: none; } .fi:nth-child(4) { border-radius: 0 0 16px 16px; } }
 @media (min-width: 700px) and (max-width: 1099px) { .casos { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { html:not(.js) .casos { grid-template-columns: 1fr 1fr; } }
@@ -220,6 +225,7 @@ button { font: inherit; color: inherit; }
 /* 4 · La pieza viaja */
 .como { background: var(--raised); padding-block: var(--band) 48px; }
 .como .lead { margin-top: 16px; max-width: 30em; }
+.nw { white-space: nowrap; }
 .js .viaje { height: 380svh; }
 .escena { display: grid; gap: 24px; align-content: center; padding-block: 32px; }
 .js .escena { position: sticky; top: 0; height: 100svh; }

@@ -1,7 +1,7 @@
 ---
 // Cambia: cuatro cosas que dejan de pasar. Cada una se tacha y su pedazo de
-// app se ordena. Ancho (>=1100px): acordeón que avanza solo cada 4,2 s, se
-// frena con el mouse y se corta al elegir. Angosto: todo abierto, cada una se
+// app se ordena. Ancho (>=1100px): acordeón que se abre de a una cada 4,2 s,
+// en ronda (barra de avance en la abierta), se frena con el mouse y se corta al elegir. Angosto: todo abierto, cada una se
 // tacha al entrar. Sin JS: todo abierto y resuelto.
 ---
 
@@ -28,12 +28,14 @@
     if (i === j) c.classList.add('ya');
     c.querySelector('button')!.setAttribute('aria-expanded', String(i === j));
   });
+  // Se abren de a una, en ronda, hasta que el visitante elige una
   const seguir = () => {
     clearTimeout(turno);
-    if (ancho.matches && visible && !encima && !quieto && !eligio && actual() < 3)
-      turno = window.setTimeout(() => { abrir(actual() + 1); seguir(); }, 4200);
+    const corre = ancho.matches && visible && !encima && !quieto && !eligio;
+    lista.classList.toggle('corre', corre);
+    if (corre) turno = window.setTimeout(() => { abrir((actual() + 1) % casos.length); seguir(); }, 4200);
   };
-  const elegir = (i: number) => { eligio = true; clearTimeout(turno); abrir(i); };
+  const elegir = (i: number) => { eligio = true; clearTimeout(turno); lista.classList.remove('corre'); abrir(i); };
   const modo = () => {
     casos.forEach((c, i) => {
       const b = c.querySelector('button')!;
@@ -56,11 +58,6 @@
   casos.forEach((c, i) => {
     entra.observe(c);
     c.querySelector('button')!.addEventListener('click', () => elegir(i));
-    let espera: number | undefined;
-    c.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse' && ancho.matches) espera = window.setTimeout(() => { if (i !== actual()) elegir(i); }, 120);
-    });
-    c.addEventListener('pointerleave', () => clearTimeout(espera));
   });
   const pausa = (v: boolean) => () => { encima = v; seguir(); };
   lista.addEventListener('pointerenter', pausa(true));
