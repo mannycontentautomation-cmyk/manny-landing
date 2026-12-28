@@ -11,6 +11,7 @@ Marketing landing for **Manny** (manny.tools) — single page, scroll-down, **ed
 > - **No decir**: que Manny genera imágenes, publica solo o se conecta con Instagram, muestra métricas, aprende de las aprobaciones, hace vender más, que se entra ya mismo, ni que otros negocios lo usan.
 > - **Orden**: Nav → Hero → Cambia → ComoFunciona → Principio → Cliente (community managers, fondo noche, 4 opciones) → Acceso → Footer. `Caos.astro` y `Precio.astro` quedan en el repo sin usar.
 > - **Mockups de Cambia**: cada tarjeta tiene su forma (notas de ideas, calendario que se llena, posteo que se escribe, ficha del negocio), clases `.ca-*` en tokens.css.
+> - **Imagen para compartir**: `public/assets/og-emprendedores.jpg` (1200×630, la portada: H1, ilustración y tarjetas). `og-image.png` es la vieja de agencias, sin uso. Si cambia, usar un nombre de archivo nuevo: WhatsApp guarda la anterior.
 > - **Form**: "Nombre de tu negocio" viaja como `agencia` y "¿Para quién es?" como `marcas` (nombres internos sin cambiar).
 
 ## Stack

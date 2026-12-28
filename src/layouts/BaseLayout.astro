@@ -12,7 +12,7 @@ interface Props {
 const {
   title = 'Manny · Vos construís tu negocio. Manny te ayuda a contarlo.',
   description = 'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes.',
-  ogImage = '/assets/og-image.png',
+  ogImage = '/assets/og-emprendedores.jpg',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -66,6 +66,9 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vos construís tu negocio. Manny te ayuda a contarlo." />
     <meta property="og:locale" content="es" />
 
     <meta name="twitter:card" content="summary_large_image" />
