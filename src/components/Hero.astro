@@ -2,23 +2,25 @@
 // Hero: titular en cuatro líneas + ilustración. Los arcos se pintan con una
 // máscara de pinceladas (SVG); al terminar se saca la máscara y queda el
 // dibujo original. Sin JS o con reduced-motion los arcos se ven completos.
-// Encima flotan cuatro marcas de ejemplo (tarjetas de cliente de la app).
-const chips = [
-  { cls: 'chip-1', ini: 'L', tone: 't-sage', name: 'Lola Panadería', state: '3 piezas por aprobar' },
-  { cls: 'chip-2', ini: 'R', tone: 't-efemeride', name: 'Raíz Pilates', state: 'Diciembre planificado' },
-  { cls: 'chip-3', ini: 'O', tone: 't-tarea', name: 'Ombú Café', state: 'Pedido enviado a diseño' },
-  { cls: 'chip-4', ini: 'N', tone: 't-recibido', name: 'Estudio Norte', state: 'Aprobado por el cliente' },
+// Encima flotan cuatro tarjetas con lo que Manny te arma: un mes, una idea,
+// una red y un texto. Ubicadas para no tapar la cara ni las manos.
+// Grilla de diciembre 2026 (lunes a domingo): 0 = otro mes, 2 = día con posteo.
+const mes = [
+  0, 1, 1, 1, 2, 1, 1,
+  1, 1, 1, 1, 2, 2, 1,
+  1, 1, 2, 1, 2, 1, 1,
+  1, 1, 2, 1, 2, 1, 1,
+  1, 1, 2, 2, 0, 0, 0,
 ];
 ---
 
 <section class="hero"><div class="wrap">
   <div>
-    <p class="eyebrow">Para agencias de contenido y freelancers</p>
-    <h1 class="serif"><span>Ordena </span><span>cada marca. </span><span>Coordina </span><span>cada entrega.</span></h1>
-    <p class="serif h pay">Gana tiempo para la creatividad.</p>
-    <p class="lead">Manny es la plataforma donde tu agencia gestiona marcas, contenido y equipo, sin perder nada en el camino.</p>
-    <div class="ctas"><a class="btn primary" href="#acceso" data-cta="hero">Pide acceso</a><a class="btn ghost" href="#acceso" data-cta="hero-demo" data-demo>Solicita una demo en vivo</a></div>
-    <p class="cap">Acceso guiado. Te ayudamos a cargar tus primeras marcas.</p>
+    <p class="eyebrow">Para emprendedores y pymes</p>
+    <h1 class="serif fluye"><span>Vos construís tu negocio. </span><span class="it">Manny te ayuda a contarlo.</span></h1>
+    <p class="lead">Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes.</p>
+    <div class="ctas"><a class="btn primary" href="#acceso" data-cta="hero">Pedí acceso</a><a class="btn ghost" href="#acceso" data-cta="hero-demo" data-demo>Quiero verlo en una demo</a></div>
+    <p class="cap">Acceso guiado. Te ayudamos a cargar tu negocio.</p>
   </div>
   <div class="art">
     <svg viewBox="0 0 681 788" role="img" aria-label="Una persona tranquila, con los brazos abiertos, bajo tres arcos de acuarela.">
@@ -30,12 +32,12 @@ const chips = [
       <image id="arcos" href="/assets/arcos.webp" width="681" height="788" mask="url(#pincel)"/>
       <image href="/assets/figura.webp" width="681" height="788"/>
     </svg>
-    {chips.map((c) => (
-      <div class={`chip ma ${c.cls}`} aria-hidden="true">
-        <span class={`cm ${c.tone}`} style="width:32px;height:32px">{c.ini}</span>
-        <p><b>{c.name}</b><small>{c.state}</small></p>
-      </div>
-    ))}
+    <div class="chip ma chip-mes" aria-hidden="true">
+      <p><small>Diciembre</small><span class="mgrid">{mes.map((v) => <i class={v === 2 ? 'si' : v === 0 ? 'no' : undefined} />)}</span><b>12 posteos planificados</b></p>
+    </div>
+    <div class="chip ma chip-idea" aria-hidden="true"><p><small>Idea</small><b>Cómo hacemos la masa madre</b></p></div>
+    <div class="chip ma chip-red" aria-hidden="true"><img src="/assets/instagram-glyph.webp" alt="" width="28" height="28"><p><b>Instagram</b><small>Sale el vie 4</small></p></div>
+    <div class="chip ma chip-texto" aria-hidden="true"><p><small>Texto</small><b>"El horno se prende a las cuatro."</b></p></div>
   </div>
 </div></section>
 

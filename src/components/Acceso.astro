@@ -1,23 +1,24 @@
 ---
-// Acceso (#acceso): form + "tu agencia" que se arma mientras escribes.
-// Submit real a /api/waitlist (intent demo si marcan el checkbox). El source
-// lleva el CTA por el que llegó (data-cta, ver BaseLayout).
+// Acceso (#acceso): form. Submit real a /api/waitlist (intent demo si marcan
+// el checkbox). El source lleva el CTA por el que llegó (data-cta, ver
+// BaseLayout). Los nombres de campo del payload no cambian: "Nombre de tu
+// negocio" viaja como `agencia` y "¿Para quién es?" como `marcas`.
+// (La ficha "tu agencia" que se armaba en vivo salió de esta versión.)
 ---
 
 <section class="acceso" id="acceso" aria-labelledby="t-acc"><div class="wrap">
   <div>
-    <h2 id="t-acc" class="serif dl">Pide acceso.</h2>
-    <p class="lead">El alta es guiada. Te escribimos para coordinar y ayudarte a cargar tus primeras marcas.</p>
-    <div class="tu" aria-hidden="true"><div class="quien"><span class="mono" id="ini">T</span><p><b id="ag">Tu agencia</b><span class="cap" id="con">en Manny</span></p></div><div class="marcas" id="tuyas">{Array.from({ length: 20 }, (_, i) => <i class={i < 4 ? 'on' : undefined} />)}</div></div>
+    <h2 id="t-acc" class="serif dl">Pedí <span class="it">acceso.</span></h2>
+    <p class="lead">Dejanos tus datos y te escribimos para ayudarte a cargar el perfil de tu negocio.</p>
   </div>
   <form id="form" novalidate>
-    <div class="campo"><label for="f-nombre">Cómo te llamas</label><input class="in" id="f-nombre" name="nombre" autocomplete="name"></div>
-    <div class="campo"><label for="f-email">Email de trabajo</label><input class="in" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="estado"></div>
-    <div class="campo"><label for="f-agencia">Nombre de tu agencia</label><input class="in" id="f-agencia" name="agencia" autocomplete="organization"></div>
-    <div class="campo"><label for="f-cuantas">Cuántas marcas atiendes</label><select class="in" id="f-cuantas" name="marcas"><option value="4">1 a 4</option><option value="10">5 a 10</option><option value="20">11 a 20</option><option value="20+">Más de 20</option></select></div>
-    <label class="check"><input id="f-demo" name="demo" type="checkbox">Prefiero que me muestren Manny en una demo en vivo.</label>
-    <button class="btn primary" type="submit">Pide acceso</button>
-    <p class="cap" id="estado" aria-live="polite">Te respondemos por email. Sin compromiso.</p>
+    <div class="campo"><label for="f-nombre">Cómo te llamás</label><input class="in" id="f-nombre" name="nombre" autocomplete="name"></div>
+    <div class="campo"><label for="f-email">Email</label><input class="in" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="estado"></div>
+    <div class="campo"><label for="f-agencia">Nombre de tu negocio</label><input class="in" id="f-agencia" name="agencia" autocomplete="organization"></div>
+    <div class="campo"><label for="f-cuantas">¿Para quién es?</label><select class="in" id="f-cuantas" name="marcas"><option value="propio">Mi propio negocio</option><option value="otros">Llevo el contenido de otros</option></select></div>
+    <label class="check"><input id="f-demo" name="demo" type="checkbox">Prefiero que me muestren Manny en una demo en vivo</label>
+    <button class="btn primary" type="submit">Pedí acceso</button>
+    <p class="cap" id="estado" aria-live="polite"></p>
   </form>
 </div></section>
 
@@ -29,22 +30,6 @@
   const estado = $('estado');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 
-  const cuadros = (el: HTMLElement, n: number) => {
-    Array.from(el.children as HTMLCollectionOf<HTMLElement>).forEach((c, i) => {
-      c.style.transitionDelay = (i % 10) * 12 + 'ms';
-      c.classList.toggle('on', i < n);
-    });
-  };
-  function agencia() {
-    const a = fA.value.trim(), n = fN.value.trim();
-    $('ag').textContent = a || 'Tu agencia';
-    $('ini').textContent = (a || 'T')[0].toUpperCase();
-    $('con').textContent = n ? `Con ${n}, en Manny` : 'en Manny';
-    cuadros($('tuyas'), parseInt(fC.value));
-  }
-  [fA, fN].forEach((e) => e.addEventListener('input', agencia));
-  fC.addEventListener('change', agencia);
-  agencia();
   document.querySelectorAll('[data-demo]').forEach((e) => e.addEventListener('click', () => (fD.checked = true)));
 
   const decir = (t: string, k: '' | 'ok' | 'err' = '') => { estado.className = ('cap ' + k).trim(); estado.textContent = t; };
@@ -53,7 +38,7 @@
     e.preventDefault();
     const ok = !!fE.value && fE.checkValidity();
     fE.setAttribute('aria-invalid', String(!ok));
-    if (!ok) { decir('Falta un email de trabajo válido para poder escribirte.', 'err'); fE.focus(); return; }
+    if (!ok) { decir('Falta un email válido para poder escribirte.', 'err'); fE.focus(); return; }
 
     let via = 'direct';
     try { via = sessionStorage.getItem('manny-cta') ?? 'direct'; } catch { /* sessionStorage bloqueado */ }
@@ -76,13 +61,12 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'request_failed');
       if (data.alreadySignedUp) decir('Ya teníamos tu pedido. Te escribimos pronto.', 'ok');
-      else decir(`Listo. Te escribimos a ${email} para coordinar ${demo ? 'la demo' : 'el alta'}.`, 'ok');
+      else decir(`Listo. Te escribimos a ${email} ${demo ? 'para mostrarte Manny en una demo' : 'para ayudarte a cargar tu negocio'}.`, 'ok');
       form.reset();
-      agencia();
     } catch (err) {
       decir(err instanceof Error && err.message === 'invalid_email'
-        ? 'Ese email no parece válido. Revísalo y prueba de nuevo.'
-        : 'No pudimos enviar tu pedido. Prueba de nuevo en un momento.', 'err');
+        ? 'Ese email no parece válido. Revisalo y probá de nuevo.'
+        : 'No pudimos enviar tu pedido. Probá de nuevo en un momento.', 'err');
     } finally {
       boton.disabled = false;
     }

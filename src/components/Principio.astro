@@ -1,22 +1,22 @@
 ---
 // Principio: la hoja en blanco se escribe. El titular aparece letra por letra
-// con el scroll. Debajo, cuatro borradores de la app (campaña, calendario,
-// textos, pedido a diseño) en líneas grises. Al verlos enteros, la chispa
+// con el scroll. Debajo, cuatro borradores de la app (ideas, calendario,
+// textos, prompt para la imagen) en líneas grises. Al verlos enteros, la chispa
 // gira, "Manny está escribiendo" titila y a los 3 s se escribe el texto; abajo
 // pasa a "Propuesta de Manny". Al subir de nuevo se deshace.
 // Sin JS / reduced-motion: titular completo y borradores escritos.
 const chispa = '<path d="M12 3c.7 4.6 3.4 7.3 8 8-4.6.7-7.3 3.4-8 8-.7-4.6-3.4-7.3-8-8 4.6-.7 7.3-3.4 8-8z"/>';
 const props = [
-  { k: 'Campaña', t: 't-efemeride', ic: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>' },
+  { k: 'Ideas', t: 't-efemeride', ic: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.5h6c0-1.2.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>' },
   { k: 'Calendario', t: 't-pieza', ic: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>' },
   { k: 'Textos', t: 't-tarea', ic: '<path d="M5 6h14M12 6v13M9 19h6"/>' },
-  { k: 'Pedido a diseño', t: 't-pedido', ic: '<path d="M21 3L10 14M21 3l-6 18-4-8-8-4z"/>' },
+  { k: 'Prompt para la imagen', t: 't-pedido', ic: '<path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/>' },
 ];
 ---
 
 <section class="principio" aria-labelledby="t-pri"><div class="wrap">
-  <h2 id="t-pri" class="serif dl"><b>Las decisiones son de tu equipo. </b><b>Manny te saca de la hoja en blanco.</b></h2>
-  <p class="lead">Manny arma la campaña, el calendario, los textos de cada pieza y los pedidos a diseño a partir del perfil de cada marca. Elegir, editar y aprobar es tarea de tu equipo.</p>
+  <h2 id="t-pri" class="serif dl"><b>Manny propone. </b><b>Vos decidís.</b></h2>
+  <p class="lead">Manny arma tus posteos y sus textos a partir del perfil de tu negocio. Elegir, ajustar y publicar queda en tus manos.</p>
   <ul class="props" id="props">
     {props.map((p, i) => (
       <li class="prop ma" style={`--i:${i}`}>
@@ -27,14 +27,10 @@ const props = [
         <div class="pc">
           <span class="sk" aria-hidden="true"><i></i><i></i><i></i></span>
           <div class="tx">
-            {i === 0 && <><b>Fiestas en el barrio</b><span>Diciembre, horneado para compartir. Tres momentos: pan dulce, Navidad y fin de año.</span></>}
-            {i === 1 && <><b>12 piezas en diciembre</b><span class="cpls">
-              <span class="cpl t-pieza"><b>Pan de nuez</b><small>vie 11</small></span>
-              <span class="cpl t-pieza"><b>Pan dulce</b><small>vie 18</small></span>
-              <span class="cpl t-efemeride"><b>Navidad</b><small>vie 25</small></span>
-            </span></>}
+            {i === 0 && <><b>Fiestas en el barrio</b><span>Pan dulce, Navidad y fin de año: tres momentos para contar en diciembre.</span></>}
+            {i === 1 && <><b>12 posteos en diciembre</b><span>Pan de nuez, pan dulce, mesa navideña y horario de fiestas.</span></>}
             {i === 2 && <><b>Pan de nuez</b><span>Viernes, pan de nuez. Sale del horno a la mañana.</span></>}
-            {i === 3 && <><b>Pan de nuez · Carrusel</b><span>4 láminas, 1080 × 1350. 3 fotos del obrador. Sin precio en el posteo.</span></>}
+            {i === 3 && <><b>Pan de nuez</b><span>Pan recién cortado sobre la mesada, nueces alrededor, luz de mañana.</span></>}
           </div>
         </div>
         <p class="pm"><span class="esc" aria-hidden="true"><span class="chispa"><svg viewBox="0 0 24 24" set:html={chispa} /></span>Manny está escribiendo…</span><span class="lis"><span class="chispa" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={chispa} /></span>Propuesta de Manny</span></p>

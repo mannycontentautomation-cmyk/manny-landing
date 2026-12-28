@@ -6,12 +6,19 @@ Marketing landing for **Manny** (manny.tools) — single page, scroll-down, **ed
 >
 > **Histórico:** v5 (oscura con grid, comp Figma `Landing_design` `i3ZYmyBqNw7W7rrMc0sd8b`) es lo que está en `main`/producción hasta mergear v6. `landing-v4` y `landing-v3` quedan en sus ramas. Un reskin intermedio de v5 con la guía de estilo quedó en `git stash` ("style-guide-test WIP").
 
+> **Versión actual en producción: emprendedores y pymes** (rama `landing-emprendedores`, publicada en `main` el 2026-12-28). Estas reglas mandan sobre las de abajo:
+> - **Voz**: rioplatense, de vos. Nunca tuteo. "Posteo" (no pieza ni post), "tu negocio" (no tu marca), "perfil de tu negocio" (no brief). No usar: asistente, plataforma, coordinación, equipo, agencia, cuentas, torre de control. La única mención a la IA es la cuarta tarjeta de Cambia.
+> - **No decir**: que Manny genera imágenes, publica solo o se conecta con Instagram, muestra métricas, aprende de las aprobaciones, hace vender más, que se entra ya mismo, ni que otros negocios lo usan.
+> - **Orden**: Nav → Hero → Cambia → ComoFunciona → Principio → Cliente (community managers, fondo noche, 4 opciones) → Acceso → Footer. `Caos.astro` y `Precio.astro` quedan en el repo sin usar.
+> - **Mockups de Cambia**: cada tarjeta tiene su forma (notas de ideas, calendario que se llena, posteo que se escribe, ficha del negocio), clases `.ca-*` en tokens.css.
+> - **Form**: "Nombre de tu negocio" viaja como `agencia` y "¿Para quién es?" como `marcas` (nombres internos sin cambiar).
+
 ## Stack
 
 - **Astro 5** (static SSG, no SSR) + **TypeScript strict**
 - **Tailwind CSS v3** via `@astrojs/tailwind` (mapeo de tokens en `tailwind.config.ts`; los estilos reales viven en los `<style>` de cada componente)
 - Fonts: **Fraunces** (display variable; `.serif` = peso 260, `SOFT 100`, `WONK 0`) + **Geist** solo en mockups de la app + **Instrument Sans** (body 400..700). Google Fonts `<link>` en `BaseLayout.astro`.
-- **Tema claro**: `--paper` (#F6F4EF) de base, `--raised` blanco, `--sunken` para acceso/footer. Excepciones: Caos va en `--night`, Principio en `--tint`, Cómo funciona en `--raised`.
+- **Tema claro**: `--paper` (#F6F4EF) de base, `--raised` blanco, `--sunken` para acceso/footer. Excepciones: Caos va en `--night`, Principio en `--tint`, Cómo funciona en `--raised` (en `landing-emprendedores`: Cambia en `--raised` y Cómo funciona en `--paper`).
 - **Deployed live** at `https://manny.tools` (Vercel apex, DNS via Porkbun → CNAME to Vercel hash). Sister project `manny-platform` serves `app.manny.tools`. Vercel Web Analytics activo (componente oficial `@vercel/analytics/astro`). See `MEMORY/project_deployment.md` for the full topology and DNS records.
 
 ## Commands

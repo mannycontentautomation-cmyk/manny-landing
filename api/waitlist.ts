@@ -26,16 +26,16 @@ type Intent = 'waitlist' | 'demo';
 
 function confirmationEmail(intent: Intent): { subject: string; html: string; text: string } {
   if (intent === 'demo') {
-    const subject = 'Coordinemos una demo de Manny';
+    const subject = 'Te mostramos Manny en una demo';
 
     const text = `¡Hola!
 
-Gracias por querer ver Manny en vivo. Te escribimos en los próximos días para coordinar día y horario.
+Gracias por querer ver Manny en vivo. Te escribimos en los próximos días para buscar un día y un horario.
 
-Si prefieres, responde este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
+Si preferís, respondé este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
 
 Hablamos pronto,
-El equipo de Manny
+Manny
 
 manny.tools`;
 
@@ -65,18 +65,18 @@ manny.tools`;
             </tr>
             <tr>
               <td style="padding-bottom:16px;font-size:16px;line-height:1.55;color:#19171D;">
-                Gracias por querer ver Manny en vivo. Te escribimos en los próximos días para coordinar día y horario.
+                Gracias por querer ver Manny en vivo. Te escribimos en los próximos días para buscar un día y un horario.
               </td>
             </tr>
             <tr>
               <td style="padding-bottom:32px;font-size:16px;line-height:1.55;color:#19171D;">
-                Si prefieres, responde este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
+                Si preferís, respondé este mail con tu disponibilidad y lo armamos directo. Lo leemos nosotros.
               </td>
             </tr>
             <tr>
               <td style="padding-top:32px;border-top:1px solid #DADAD7;font-size:14px;line-height:1.5;color:#848484;">
                 Hablamos pronto,<br />
-                El equipo de Manny<br />
+                Manny<br />
                 <a href="https://manny.tools" style="color:#4427FF;text-decoration:none;">manny.tools</a>
               </td>
             </tr>
@@ -94,12 +94,12 @@ manny.tools`;
 
   const text = `¡Hola!
 
-El alta a Manny es guiada. Te escribimos en los próximos días para coordinar y ayudarte a cargar tus primeras marcas.
+El acceso a Manny es guiado. Te escribimos en los próximos días para ayudarte a empezar.
 
-Si quieres contarnos cómo trabaja tu agencia hoy, responde este mail. Lo leemos nosotros.
+Si querés contarnos algo antes, respondé este mail. Lo leemos nosotros.
 
 Hablamos pronto,
-El equipo de Manny
+Manny
 
 manny.tools`;
 
@@ -129,18 +129,18 @@ manny.tools`;
             </tr>
             <tr>
               <td style="padding-bottom:16px;font-size:16px;line-height:1.55;color:#19171D;">
-                El alta a Manny es guiada. Te escribimos en los próximos días para coordinar y ayudarte a cargar tus primeras marcas.
+                El acceso a Manny es guiado. Te escribimos en los próximos días para ayudarte a empezar.
               </td>
             </tr>
             <tr>
               <td style="padding-bottom:32px;font-size:16px;line-height:1.55;color:#19171D;">
-                Si quieres contarnos cómo trabaja tu agencia hoy, responde este mail. Lo leemos nosotros.
+                Si querés contarnos algo antes, respondé este mail. Lo leemos nosotros.
               </td>
             </tr>
             <tr>
               <td style="padding-top:32px;border-top:1px solid #DADAD7;font-size:14px;line-height:1.5;color:#848484;">
                 Hablamos pronto,<br />
-                El equipo de Manny<br />
+                Manny<br />
                 <a href="https://manny.tools" style="color:#4427FF;text-decoration:none;">manny.tools</a>
               </td>
             </tr>

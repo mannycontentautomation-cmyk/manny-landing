@@ -3,44 +3,95 @@
 // logo, celda del calendario, lámina y posteo: mide su lugar en cada pantalla
 // y viaja. El paso activo sale del scroll dentro de .viaje (380svh).
 // Sin JS: escena estática con el paso 1 y todas las descripciones abiertas.
+// Versión emprendedores: perfil → calendario de diciembre 2026 → revisar el
+// posteo (idea, texto, prompt) → publicar (lista con estados). La foto del pan
+// aparece recién al publicar: Manny no genera imágenes.
+const ic = '<path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/>';
+const regalo = '<path d="M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"/>';
+// Semanas de diciembre 2026 (lunes a domingo). otro: días de otro mes.
+const semanas = [
+  [[30, 'otro'], [1], [2], [3], [4], [5, 'fs'], [6, 'fs']],
+  [[7, 'hoy'], [8], [9], [10], [11], [12, 'fs'], [13, 'fs']],
+  [[14], [15], [16], [17], [18], [19, 'fs'], [20, 'fs']],
+  [[21], [22], [23], [24], [25], [26, 'fs'], [27, 'fs']],
+  [[28], [29], [30], [31], [1, 'otro'], [2, 'fs otro'], [3, 'fs otro']],
+];
+// [semana, columna, título, extra (cerr: publicado / sel: el que viaja), tono]
+const posteos: [number, number, string, string, string][] = [
+  [0, 5, 'La masa madre', 'cerr', 't-pieza'],
+  [1, 6, 'El pan que se termina primero', 'sel', 't-pieza'],
+  [2, 3, 'Pedidos para las fiestas', '', 't-pieza'],
+  [2, 5, 'Fotos del obrador', '', 't-pieza'],
+  [3, 2, 'Quién está en el mostrador', '', 't-pieza'],
+  [3, 5, 'Navidad', '', 't-efemeride'],
+  [4, 3, 'Lo mejor del año', '', 't-pieza'],
+];
+const lista = [
+  ['Cómo hacemos la masa madre', 'Instagram · vie 4', 'Publicado', 'e-pub'],
+  ['El pan que se termina primero', 'Instagram · sáb 12', 'Publicado', 'e-pub'],
+  ['Pedidos para las fiestas', 'WhatsApp · mié 16', 'Listo', 'e-lis'],
+  ['Quién está detrás del mostrador', 'Instagram · mié 23', 'Elegido', 'e-ele'],
+];
+let n = 0;
 ---
 
 <section class="como" id="como" aria-labelledby="t-como"><div class="wrap">
   <p class="eyebrow">Cómo funciona</p>
-  <h2 id="t-como" class="serif dl">Del perfil a la aprobación.</h2>
-  <p class="lead">Cada pieza sale del perfil de la marca. <span class="nw">Nada se reconstruye de memoria.</span> Así se ve un mes de Lola Panadería.</p>
+  <h2 id="t-como" class="serif dl">Del perfil a la publicación.</h2>
+  <p class="lead">Cada posteo sale del perfil de tu negocio.</p>
   <div class="viaje" id="viaje"><div class="escena">
-    <div class="avance" id="avance"><button type="button" aria-label="Ir al paso 1 de 4"><i></i></button><button type="button" aria-label="Ir al paso 2 de 4"><i></i></button><button type="button" aria-label="Ir al paso 3 de 4"><i></i></button><button type="button" aria-label="Ir al paso 4 de 4"><i></i></button></div>
+    <div class="avance" id="avance">{[1, 2, 3, 4].map((k) => <button type="button" aria-label={`Ir al paso ${k} de 4`}><i></i></button>)}</div>
     <ol class="pasos" id="pasos">
-      <li class="on"><h3><button type="button" class="serif h"><span>1</span>Cargas el perfil de la marca</button></h3><div class="det"><p>Identidad, tono, audiencia y restricciones. Se escribe una vez y se afina con cada pieza aprobada.</p></div></li>
-      <li><h3><button type="button" class="serif h"><span>2</span>Planificas el mes</button></h3><div class="det"><p>Manny propone la campaña y los textos de cada pieza. Tú eliges y editas.</p></div></li>
-      <li><h3><button type="button" class="serif h"><span>3</span>Envías el pedido a diseño</button></h3><div class="det"><p>Llega completo: textos, formatos, referencias y contexto. Nadie persigue información.</p></div></li>
-      <li><h3><button type="button" class="serif h"><span>4</span>Tu cliente aprueba con un link</button></h3><div class="det"><p>Mira, comenta y aprueba. Queda registrado qué dijo y cuándo.</p></div></li>
+      <li class="on"><h3><button type="button" class="serif h"><span>1</span>Cargás el perfil de tu negocio</button></h3><div class="det"><p>Qué vendés, a quién y cómo hablás. Se escribe una vez y lo ajustás cuando quieras.</p></div></li>
+      <li><h3><button type="button" class="serif h"><span>2</span>Planificás tus posteos</button></h3><div class="det"><p>Decile a Manny qué querés contar de tu negocio y te propone qué subir en cada posteo.</p></div></li>
+      <li><h3><button type="button" class="serif h"><span>3</span>Revisás y ajustás</button></h3><div class="det"><p>Cada posteo llega con su idea, su texto y un prompt para la imagen. Cambiás lo que quieras hasta que suene a vos.</p></div></li>
+      <li><h3><button type="button" class="serif h"><span>4</span>Publicás</button></h3><div class="det"><p>Subís cada posteo a tus redes y en Manny ves lo que salió y lo que se viene.</p></div></li>
     </ol>
     <div class="app ma" aria-hidden="true">
       <div class="barra"><img src="/assets/manny-mark-blue.svg" alt="" width="20" height="20"><span>Lola Panadería / <b id="miga">Perfil</b></span></div>
       <div class="lienzo" id="lienzo">
         <div class="pan on p1">
-          <div class="ch"><span class="slot s1"></span><p><b>Lola Panadería</b><small>Panadería de barrio · 2 locales</small></p><span class="perfil"><svg width="20" height="20" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle class="v" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/></svg><span>Perfil </span>90%</span></div>
-          <div class="tabla"><div><small>Identidad</small><span>La panadería de la esquina, de toda la vida.</span></div><div><small>Tono</small><span>Cercano, con humor suave.</span></div><div><small>Audiencia</small><span>Vecinos que compran para el fin de semana.</span></div><div><small>No decir</small><span>"Artesanal". Precios en historias.</span></div></div>
-          <p class="nt corto"><small>Aprendido de las aprobaciones</small>Las fotos con manos amasando se aprueban a la primera.</p>
+          <div class="ch"><span class="slot s1"></span><p><b>Lola Panadería</b><small>Panadería de barrio</small></p></div>
+          <div class="tabla"><div><small>Qué vendés</small><span>Pan de masa madre y facturas.</span></div><div><small>A quién</small><span>Vecinos que compran para el fin de semana.</span></div><div><small>Cómo hablás</small><span>Cercano, con humor suave.</span></div><div><small>Qué no decir</small><span>"Artesanal". Precios en historias.</span></div></div>
         </div>
         <div class="pan p2"><div class="cab"><span class="mes"><svg class="ic" width="18" height="18" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><b>Diciembre 2026</b><svg class="ic" width="18" height="18" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><span class="seg"><b>Calendario</b><span>Lista</span></span></div>
-<div class="cal"><div class="dias"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div class="sem"><span class="d otro" style="grid-column:1"><i>30</i></span><span class="d" style="grid-column:2"><i>1</i></span><span class="d" style="grid-column:3"><i>2</i></span><span class="d" style="grid-column:4"><i>3</i></span><span class="d" style="grid-column:5"><i>4</i></span><span class="d fs" style="grid-column:6"><i>5</i></span><span class="d fs" style="grid-column:7"><i>6</i></span><div class="pls"><div class="pl t-pieza cerr " style="grid-column:3/span 2;grid-row:1;--n:0"><span class="tm t-pieza" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><b>Budín<em> de limón</em></b><i class="fin"><svg class="ic" width="10" height="10" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div></div></div><div class="sem"><span class="d hoy" style="grid-column:1"><i>7</i></span><span class="d" style="grid-column:2"><i>8</i></span><span class="d" style="grid-column:3"><i>9</i></span><span class="d" style="grid-column:4"><i>10</i></span><span class="d" style="grid-column:5"><i>11</i></span><span class="d fs" style="grid-column:6"><i>12</i></span><span class="d fs" style="grid-column:7"><i>13</i></span><div class="pls"><div class="pl t-pieza sel " style="grid-column:1/span 5;grid-row:1;--n:1"><span class="slot s2"><span class="tm t-pieza" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span></span><b>Pan de nuez</b><i class="fin"></i></div><div class="pl t-pieza  " style="grid-column:2/span 2;grid-row:2;--n:2"><span class="tm t-pieza" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><b>Horario<em> de fiestas</em></b><i class="fin"></i></div></div></div><div class="sem"><span class="d" style="grid-column:1"><i>14</i></span><span class="d" style="grid-column:2"><i>15</i></span><span class="d" style="grid-column:3"><i>16</i></span><span class="d" style="grid-column:4"><i>17</i></span><span class="d" style="grid-column:5"><i>18</i></span><span class="d fs" style="grid-column:6"><i>19</i></span><span class="d fs" style="grid-column:7"><i>20</i></span><div class="pls"><div class="pl t-tarea  " style="grid-column:1/span 2;grid-row:1;--n:3"><span class="tm t-tarea" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 12l3 3 5-6"/></svg></span><b>Fotos<em> del obrador</em></b><i class="fin"></i></div><div class="pl t-pieza  " style="grid-column:3/span 3;grid-row:1;--n:4"><span class="tm t-pieza" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><b>Pan dulce</b><i class="fin"></i></div></div></div><div class="sem"><span class="d" style="grid-column:1"><i>21</i></span><span class="d" style="grid-column:2"><i>22</i></span><span class="d" style="grid-column:3"><i>23</i></span><span class="d" style="grid-column:4"><i>24</i></span><span class="d" style="grid-column:5"><i>25</i></span><span class="d fs" style="grid-column:6"><i>26</i></span><span class="d fs" style="grid-column:7"><i>27</i></span><div class="pls"><div class="pl t-pieza  " style="grid-column:1/span 3;grid-row:1;--n:5"><span class="tm t-pieza" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><b>Mesa<em> navideña</em></b><i class="fin"></i></div><div class="pl t-efemeride  " style="grid-column:4/span 2;grid-row:1;--n:6"><span class="tm t-efemeride" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"/></svg></span><b>Navidad</b></div></div></div><div class="sem"><span class="d" style="grid-column:1"><i>28</i></span><span class="d" style="grid-column:2"><i>29</i></span><span class="d" style="grid-column:3"><i>30</i></span><span class="d" style="grid-column:4"><i>31</i></span><span class="d otro" style="grid-column:5"><i>1</i></span><span class="d fs otro" style="grid-column:6"><i>2</i></span><span class="d fs otro" style="grid-column:7"><i>3</i></span><div class="pls"><div class="pl t-pedido  " style="grid-column:2/span 3;grid-row:1;--n:7"><span class="tm t-pedido" style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M21 3L10 14 M21 3l-6 18-4-8-8-4z"/></svg></span><b>Afiche de enero</b><i class="fin"></i></div></div></div></div></div>
-        <div class="pan p3"><div class="panel">
-          <div class="pb"><span class="etapa"><i></i>En producción</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24"><path d="M6 12M6 6l12 12M18 6L6 18"/></svg></div>
-          <div class="ph"><span class="tm t-pieza" style="width:32px;height:32px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><p><b>Pan de nuez</b><small>Le toca a Leo · Carrusel · Sale el vie 11</small></p></div>
-          <div class="ps"><p><b>Texto</b> <small class="q2">lo lee el público</small></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div>Viernes, pan de nuez. Sale del horno a la mañana.</div></div>
-          <div class="ps"><p><b>Diseño</b> <small class="q2">lo lee quien la produce</small></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div><span class="lams"><span class="slot s3"></span><i>El horno</i><i>La nuez</i><i>Viernes, en el local</i></span>4 láminas, 1080 × 1350.<span class="corto"> 3 fotos del obrador.</span></div></div>
-          <div class="ps corto2"><p><b>Contexto</b> <small class="q2">viene del perfil</small></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div>Lanzamiento. Sin precio en el posteo.</div></div>
-          <div class="pf"><span class="bt ll">Enviar a diseño</span></div>
-        </div></div>
-        <div class="pan p4"><div class="rev"><div class="slot s4"></div><span class="pag"><i></i><i></i><i></i><i></i></span><div class="rc">
-          <small class="de2"><span class="cm t-sage" style="width:18px;height:18px">L</span>Lola Panadería · Carrusel · sale el vie 11</small><b>Pan de nuez</b><p class="corto">Viernes, pan de nuez. Sale del horno a la mañana.</p>
-          <div class="acc"><span class="bts"><span class="bt">Pedir cambio</span><span class="bt ll">Aprobar</span></span><span class="apro"><i class="hecho"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Aprobada por Lola · mié 9, 18:42</span></div></div></div>
-          <div class="hilo"><div><span class="av t-sage">L</span><p><b>Lola</b> <small class="q2">17:05</small><br>Me encanta. ¿Va el horario en la última?</p></div><div><span class="av t-pri">M</span><p><b>Mara</b> <small class="q2">17:30</small><br>Listo, lo agregamos en el cuarto slide.</p></div></div>
+          <div class="cal"><div class="dias"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+            {semanas.map((sem, w) => (
+              <div class="sem">
+                {sem.map(([d, c], k) => <span class={`d ${c ?? ''}`} style={`grid-column:${k + 1}`}><i>{d}</i></span>)}
+                <div class="pls">
+                  {posteos.filter((x) => x[0] === w).map(([, col, t, extra, tono]) => (
+                    <div class={`pl ${tono} ${extra}`} style={`grid-column:${col}/span 2;grid-row:1;--n:${n++}`}>
+                      {extra === 'sel'
+                        ? <span class="slot s2"><span class={`tm ${tono}`} style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" set:html={ic} /></span></span>
+                        : <span class={`tm ${tono}`} style="width:18px;height:18px"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" set:html={tono === 't-efemeride' ? regalo : ic} /></span>}
+                      <b>{t}</b>
+                      {tono !== 't-efemeride' && <i class="fin">{extra === 'cerr' && <svg class="ic" width="10" height="10" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>}</i>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div class="pieza" id="pieza"><span class="t0 on">L</span><span class="t1"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><span class="t2">La masa</span><span class="t3">Pan de nuez. Viernes.</span></div>
+        <div class="pan p3"><div class="panel">
+          <div class="pb"><span></span><svg class="ic" width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+          <div class="ph"><span class="slot s3"></span><p><b>El pan que se termina primero</b><small>Instagram · sáb 12</small></p></div>
+          <div class="ps"><p><b>Idea</b></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div>Contar por qué hay que ir temprano.</div></div>
+          <div class="ps"><p><b>Texto</b></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div>El horno se prende a las cuatro. A las ocho, el pan ya está en el mostrador. Pasá temprano, que vuela.</div></div>
+          <div class="ps"><p><b>Prompt para la imagen</b></p><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><div>Pan recién horneado sobre una mesa de madera, luz de mañana, manos con harina.</div></div>
+          <div class="pf pf2"><span class="bt">Copiar prompt</span><span class="bt ll">Subir mi imagen</span></div>
+        </div></div>
+        <div class="pan p4"><div class="lst">
+          {lista.map(([t, sub, est, cls], k) => (
+            <div style={`--k:${k}`}>
+              {k === 1 ? <span class="slot s4"></span> : <span class="th"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" set:html={ic} /></span>}
+              <p><b>{t}</b><small>{sub}</small></p>
+              <span class={`est ${cls}`}>{est}</span>
+            </div>
+          ))}
+        </div></div>
+        <div class="pieza" id="pieza"><span class="t0 on">L</span><span class="t1"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><span class="t2"><svg class="ic" width="18" height="18" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l4-4 4 4 3-3 5 5 M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span><span class="t3"></span></div>
       </div>
     </div>
   </div></div>
@@ -56,8 +107,8 @@
   const slots = [1, 2, 3, 4].map((n) => document.querySelector<HTMLElement>('.s' + n)!);
   const pieza = $('pieza'), lienzo = $('lienzo'), viaje = $('viaje');
   const tx = all('span', pieza).filter((s) => s.parentElement === pieza);
-  const migas = ['Perfil', 'Diciembre', 'Pan de nuez', 'Vista del cliente'];
-  const radios = ['12px', '9px', '8px', '15px 15px 0 0'];
+  const migas = ['Perfil', 'Diciembre', 'El pan que se termina primero', 'Posteos'];
+  const radios = ['12px', '9px', '50%', '8px'];
   const avance = all('#avance button');
   let paso = 0;
 
@@ -77,8 +128,8 @@
     [pans, pasos, tx].forEach((g) => g.forEach((e, j) => e.classList.toggle('on', j === i)));
     pasos.forEach((e, j) => e.querySelector('button')!.toggleAttribute('aria-current', j === i));
     pans[1].classList.toggle('atras', i === 2);
-    pieza.classList.toggle('p1x', i === 1);
-    pieza.classList.toggle('foto', i >= 2);
+    pieza.classList.toggle('p1x', i === 1 || i === 2);
+    pieza.classList.toggle('foto', i === 3);
     $('miga').textContent = migas[i];
     ubicar();
   }
