@@ -14,11 +14,26 @@ Marketing landing for **Manny** (manny.tools) — single page, scroll-down, **ed
 > - **Imagen para compartir**: `public/assets/og-emprendedores.jpg` (1200×630, la portada: H1, ilustración y tarjetas). `og-image.png` es la vieja de agencias, sin uso. Si cambia, usar un nombre de archivo nuevo: WhatsApp guarda la anterior.
 > - **Form**: "Nombre de tu negocio" viaja como `agencia` y "¿Para quién es?" como `marcas` (nombres internos sin cambiar).
 
+## Recursos y SEO (desde 2026-12-29)
+
+Páginas para que nos encuentren desde un buscador. Todas usan `src/layouts/Recurso.astro` (migas, encabezado, FAQ, formulario corto, JSON-LD, imagen propia en `public/assets/og/<slug>.jpg`) y `src/styles/recursos.css` (prefijo `.rc-`).
+
+- `/calendario-2027/`: `src/data/fechas2027.ts`. Descargas .ics y .csv en `src/pages/descargas/`. **Pendiente de actualizar cuando se anuncien**: días no laborables turísticos (decreto), feriado del 20/11, Hot Sale y CyberMonday (CACE). Sacar `conf: true` al confirmar.
+- `/ideas-de-posteos/` (generador, sin IA: elige de una lista escrita a mano) y `/ideas-de-posteos/<rubro>/`: `src/data/rubros.ts`. Rubro nuevo = una entrada con contenido propio, no una copia con otro nombre, más su imagen og y su línea en `llms.txt`.
+- `/guias/calendario-de-contenido/` (con planilla, `src/data/planMes.ts`) y `/guias/aprobar-contenido-con-clientes/` (community managers).
+- `/recursos/` (índice) y `404.astro`. Índice y enlaces cruzados salen de `src/data/recursos.ts`.
+- **De dónde viene cada pedido**: `src/scripts/origen.ts` arma el `source`: `rec:<página del form>|<primera página>|<google, instagram, directo...>` o `acceso:<cta>|<primera página>|<origen>`. Máximo 64 caracteres. Llega en el aviso interno y en la tabla.
+- **Fechas**: al cambiar contenido, actualizar `PUBLICADO` en `recursos.ts` y `lastmod` en `astro.config.mjs`.
+- **IndexNow** (Bing y otros): la clave es el archivo `public/<32 hex>.txt`. Después de publicar páginas nuevas, POST a `https://api.indexnow.org/indexnow` con `host`, `key`, `keyLocation` y `urlList`.
+- **Fuentes propias** en `public/fonts` (`src/styles/fonts.css`), cacheadas un año por `vercel.json`: si cambia un archivo, cambiarle el nombre. Fraunces solo trae peso 260 a 400.
+- No poner `trailingSlash` en `vercel.json`: redirige también `/api/waitlist`. El canonical ya resuelve la barra final.
+- El repo `manny-docs` cambió de estructura: voz y copy en `MANNY-OS/03-marketing/marca-y-voz/`, producto en `MANNY-OS/02-producto/definicion/producto.md`.
+
 ## Stack
 
 - **Astro 5** (static SSG, no SSR) + **TypeScript strict**
 - **Tailwind CSS v3** via `@astrojs/tailwind` (mapeo de tokens en `tailwind.config.ts`; los estilos reales viven en los `<style>` de cada componente)
-- Fonts: **Fraunces** (display variable; `.serif` = peso 260, `SOFT 100`, `WONK 0`) + **Geist** solo en mockups de la app + **Instrument Sans** (body 400..700). Google Fonts `<link>` en `BaseLayout.astro`.
+- Fonts: **Fraunces** (display variable; `.serif` = peso 260, `SOFT 100`, `WONK 0`) + **Geist** solo en mockups de la app + **Instrument Sans** (body 400..700). Servidas desde `public/fonts` (ver Recursos y SEO).
 - **Tema claro**: `--paper` (#F6F4EF) de base, `--raised` blanco, `--sunken` para acceso/footer. Excepciones: Caos va en `--night`, Principio en `--tint`, Cómo funciona en `--raised` (en `landing-emprendedores`: Cambia en `--raised` y Cómo funciona en `--paper`).
 - **Deployed live** at `https://manny.tools` (Vercel apex, DNS via Porkbun → CNAME to Vercel hash). Sister project `manny-platform` serves `app.manny.tools`. Vercel Web Analytics activo (componente oficial `@vercel/analytics/astro`). See `MEMORY/project_deployment.md` for the full topology and DNS records.
 

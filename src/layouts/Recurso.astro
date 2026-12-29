@@ -1,0 +1,57 @@
+---
+// Página de recurso: nav, migas, encabezado, contenido, formulario corto, footer.
+import '../styles/recursos.css';
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Captura from '../components/Captura.astro';
+import Footer from '../components/Footer.astro';
+import { recursos, PUBLICADO } from '../data/recursos';
+
+interface Props {
+  slug: string; title: string; description: string; h1: string; it?: string; lead: string; ojo: string;
+  migas?: [string, string][]; nombre: string; faqs?: [string, string][]; schema?: object[]; otros?: boolean; articulo?: boolean;
+}
+const { slug, title, description, h1, it, lead, ojo, migas = [['Recursos', '/recursos/']], nombre, faqs = [], schema = [], otros, articulo = true } = Astro.props;
+const abs = (u: string) => new URL(u, Astro.site).toString();
+const aqui = abs(Astro.url.pathname);
+const og = `/assets/og/${slug}.jpg`;
+const org = { '@id': abs('/#organization') };
+const camino: [string, string][] = [['Inicio', '/'], ...migas, [nombre, Astro.url.pathname]];
+const nodos: object[] = [
+  { '@type': 'BreadcrumbList', itemListElement: camino.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) },
+  ...(articulo ? [{ '@type': 'Article', headline: it ? `${h1} ${it}` : h1, description, image: abs(og), datePublished: PUBLICADO, dateModified: PUBLICADO, inLanguage: 'es-AR', author: org, publisher: org, mainEntityOfPage: aqui }] : []),
+  ...(faqs.length ? [{ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+  ...schema,
+];
+const otrosRec = recursos.filter((r) => r.url !== Astro.url.pathname).slice(0, 3);
+---
+
+<BaseLayout title={title} description={description} ogImage={og} ogAlt={it ? `${h1} ${it}` : h1} tipo={articulo ? 'article' : 'website'} schema={nodos}>
+  <div class="rc-page">
+    <Nav />
+    <main id="inicio">
+      <header class="wrap rc-cab">
+        <nav aria-label="Dónde estás" class="cap"><ol class="rc-migas">
+          {camino.map(([n, u], i) => i < camino.length - 1 ? <li><a href={u}>{n}</a></li> : <li aria-current="page">{n}</li>)}
+        </ol></nav>
+        <p class="eyebrow">{ojo}</p>
+        <h1 class="serif dl">{h1}{it && <> <span class="it">{it}</span></>}</h1>
+        <p class="lead">{lead}</p>
+        <slot name="cab" />
+      </header>
+      <slot />
+      {faqs.length > 0 && (
+        <section class="wrap rc-sec rc-col" aria-labelledby="t-faq">
+          <h2 id="t-faq" class="serif dm">Preguntas de siempre</h2>
+          <dl class="rc-faq">{faqs.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        </section>
+      )}
+      <Captura slug={slug} otros={otros} />
+      <section class="wrap rc-sec" aria-labelledby="t-mas">
+        <h2 id="t-mas" class="serif h">Seguí por acá</h2>
+        <ul class="rc-mas">{otrosRec.map((r) => <li><a href={r.url}><b>{r.titulo}</b><span>{r.desc}</span></a></li>)}</ul>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

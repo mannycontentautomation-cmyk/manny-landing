@@ -1,0 +1,77 @@
+---
+import Recurso from '../../layouts/Recurso.astro';
+import { rubros, tipos, type Tipo } from '../../data/rubros';
+import { deRubros } from '../../data/recursos';
+const datos = Object.fromEntries(rubros.map((r) => [r.slug, r.ideas]));
+const claves = Object.keys(tipos) as Tipo[];
+const total = rubros.reduce((n, r) => n + claves.reduce((m, k) => m + r.ideas[k].length, 0), 0);
+const faqs: [string, string][] = [
+  ['¿Qué publico si no se me ocurre nada?', 'Mirá los últimos diez mensajes que te mandaron. Cada pregunta que se repite es un posteo. Después contá algo que hiciste hoy, aunque te parezca común: para quien está del otro lado, no lo es.'],
+  ['¿Cuántas veces por semana tengo que publicar?', 'No hay un número que sirva para todos. Elegí una cantidad que puedas sostener tres meses seguidos, aunque sean dos posteos por semana, y recién después pensá en sumar.'],
+  ['¿Mi rubro no está en la lista?', 'Usá los cinco tipos de idea igual. Mostrar el oficio, contar un producto, presentarte, responder preguntas y prepararte para una fecha sirven para cualquier negocio.'],
+  ['¿Puedo repetir una idea?', 'Sí. La mayoría de la gente no vio el posteo anterior. Cambiá la foto y el comienzo, y dejá pasar dos o tres meses.'],
+];
+---
+
+<Recurso slug="ideas-de-posteos" nombre="Ideas de posteos" ojo={`${total} ideas, ${rubros.length} rubros`}
+  title="Ideas de posteos para tu negocio, por rubro | Manny"
+  description={`Qué publicar en Instagram esta semana: ${total} ideas de posteos para ${rubros.length} rubros, con textos para copiar. Elegí el tuyo y llevate tres. Gratis.`}
+  h1="Ideas de posteos para" it="esta semana."
+  lead="Elegí tu rubro y qué querés contar. Te llevás tres ideas concretas, sin registrarte."
+  faqs={faqs}>
+  <section class="wrap" aria-label="Elegí tus ideas">
+    <div class="rc-gen">
+      <form id="gen">
+        <div class="campo"><label for="g-rubro">Tu rubro</label><select class="in" id="g-rubro">{rubros.map((r) => <option value={r.slug}>{r.nombre}</option>)}</select></div>
+        <div class="campo"><label for="g-tipo">Qué querés contar</label><select class="in" id="g-tipo"><option value="">Un poco de todo</option>{claves.map((k) => <option value={k}>{tipos[k].n}</option>)}</select></div>
+        <button class="btn primary" type="submit">Dame otras tres</button>
+      </form>
+      <ol id="g-ideas" aria-live="polite">{(['oficio', 'pregunta', 'persona'] as Tipo[]).map((k) => <li>{rubros[0].ideas[k][0]}</li>)}</ol>
+      <p><a id="g-link" href={`/ideas-de-posteos/${rubros[0].slug}/`}>Ver todas las de {rubros[0].nombre.toLowerCase()}, con textos para copiar</a></p>
+    </div>
+  </section>
+
+  <section class="wrap rc-sec" aria-labelledby="t-rub">
+    <h2 id="t-rub" class="serif dm">Buscá tu rubro</h2>
+    <ul class="rc-mas">{deRubros.map((r) => <li><a href={r.url}><b>{r.corto}</b><span>{r.desc}</span></a></li>)}</ul>
+  </section>
+
+  <section class="rc-blanco"><div class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Cinco tipos de posteo que sirven para cualquier negocio</h2>
+    <p>Cuando alguien dice "no sé qué publicar", casi siempre está pensando solo en productos. Estos cinco tipos abren el juego. Si vas alternando, no te repetís.</p>
+    <h3>Mostrar el oficio</h3>
+    <p>Cómo lo hacés. El proceso, las herramientas, lo que pasa antes de abrir. Es lo más fácil de grabar, porque ya lo estás haciendo.</p>
+    <h3>Contar un producto</h3>
+    <p>Uno solo por posteo. Qué es, para quién y por qué lo elegirías vos. Si hablás de tres a la vez, no se acuerdan de ninguno.</p>
+    <h3>Presentarte</h3>
+    <p>Quién atiende, cómo empezó, qué te gusta de esto. En un negocio chico, la persona es buena parte del motivo para volver.</p>
+    <h3>Responder preguntas</h3>
+    <p>Horarios, medidas, cambios, cuidados. Lo que contestás todos los días por mensaje, una sola vez y a la vista de todos.</p>
+    <h3>Una fecha que se viene</h3>
+    <p>Con al menos dos semanas de anticipación. En el <a href="/calendario-2027/">calendario 2027</a> están los feriados y las fechas comerciales de Argentina.</p>
+  </div></section>
+  <script type="application/json" id="g-datos" set:html={JSON.stringify({ i: datos, n: Object.fromEntries(rubros.map((r) => [r.slug, r.nombre.toLowerCase()])) })} />
+</Recurso>
+
+<script>
+  const { i: ideas, n: nombres } = JSON.parse(document.getElementById('g-datos')!.textContent!) as { i: Record<string, Record<string, string[]>>; n: Record<string, string> };
+  const rubro = document.getElementById('g-rubro') as HTMLSelectElement;
+  const tipo = document.getElementById('g-tipo') as HTMLSelectElement;
+  const lista = document.getElementById('g-ideas')!;
+  const link = document.getElementById('g-link') as HTMLAnchorElement;
+  const azar = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  let vistas: string[] = [];
+  const dar = () => {
+    const r = ideas[rubro.value];
+    const banco = tipo.value ? r[tipo.value] : Object.values(r).flat();
+    let libres = banco.filter((x) => !vistas.includes(x));
+    if (libres.length < 3) { vistas = []; libres = banco; }
+    const tres = azar(libres).slice(0, 3);
+    vistas.push(...tres);
+    lista.replaceChildren(...tres.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    link.href = `/ideas-de-posteos/${rubro.value}/`;
+    link.textContent = `Ver todas las de ${nombres[rubro.value]}, con textos para copiar`;
+  };
+  [rubro, tipo].forEach((s) => s.addEventListener('change', () => { vistas = []; dar(); }));
+  document.getElementById('gen')!.addEventListener('submit', (e) => { e.preventDefault(); dar(); });
+</script>

@@ -1,0 +1,8 @@
+/* Fuentes propias (OFL), subset latin de Google Fonts. Fraunces va recortada a lo
+   que usa la página: peso 260 a 400, SOFT 100 y WONK fijo (0 en romana, 1 en itálica).
+   Si hace falta otro peso o eje, hay que volver a generar el archivo con otro nombre:
+   vercel.json las cachea un año. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 260 400; font-display: swap; src: url("/fonts/fraunces.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 260 400; font-display: swap; src: url("/fonts/fraunces-italic.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/instrument-sans.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/geist.woff2") format("woff2"); }

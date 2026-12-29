@@ -8,6 +8,7 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    // lastmod: fecha de la última revisión de contenido. Actualizar al cambiar textos.
+    sitemap({ lastmod: new Date('2026-12-29') }),
   ],
 });

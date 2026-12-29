@@ -1,0 +1,79 @@
+---
+import Recurso from '../../layouts/Recurso.astro';
+const envio = `Hola, [nombre]. Ya está el contenido de [mes]: son [cantidad] posteos.
+
+Lo podés ver acá: [link]
+
+Necesito tu respuesta antes del [día y hora] para llegar con el primero, que sale el [fecha]. En cada uno podés aprobar o decirme qué cambiarías.
+
+Si hay algún dato que ya no va (precio, horario, producto), avisame aunque sea chico.`;
+const recordar = `Hola, [nombre]. Te recuerdo que mañana a las [hora] cierro los cambios de [mes].
+
+Quedan [cantidad] posteos por revisar. Si no llegás con todos, empezá por el del [fecha], que es el primero que sale.`;
+const cambio = `Gracias por mirarlo. Para cambiarlo bien, ¿me decís qué parte no te cierra?
+
+1. El dato (algo está mal o cambió)
+2. Cómo está dicho (no suena a ustedes)
+3. El tema (preferís no hablar de esto)`;
+const faqs: [string, string][] = [
+  ['¿Con cuánta anticipación mando el contenido?', 'Siete días antes del primer posteo es una medida cómoda: tres para que el cliente revise, dos para los cambios y dos de margen.'],
+  ['¿Qué hago si el cliente no contesta?', 'Acordalo antes de empezar, por escrito. Lo más sano es que un posteo sin aprobar no sale y se corre de fecha. Mandá un recordatorio un día antes del cierre, no más.'],
+  ['¿Cuántas rondas de cambios incluyo?', 'Dos por posteo es lo habitual para empezar. Lo importante es que figure en tu propuesta y que quede claro qué cuenta como ronda.'],
+  ['¿Sirve aprobar por WhatsApp?', 'Sirve para avisar. Para aprobar, no tanto: a la semana nadie encuentra qué versión tuvo el sí. Usá el chat para mandar el link y dejá la respuesta en un solo lugar.'],
+];
+---
+
+<Recurso slug="aprobar-contenido" nombre="Aprobar contenido con clientes" ojo="Para community managers" otros
+  title="Cómo aprobar contenido con tus clientes: proceso y mensajes | Manny"
+  description="Un proceso simple para que tus clientes aprueben los posteos a tiempo: qué mandar, cuándo, cómo pedir cambios y tres mensajes listos para copiar."
+  h1="Cómo aprobar contenido con tus clientes" it="sin perseguirlos."
+  lead="Si llevás las redes de otros negocios, conocés la escena: el posteo sale mañana y el sí no llega. Este es un proceso corto para evitarlo, con los mensajes ya escritos."
+  faqs={faqs}>
+  <section class="rc-blanco"><div class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Por qué se traba</h2>
+    <p>Casi nunca es mala voluntad. El cliente recibe un archivo entre otros cuarenta mensajes, no sabe para cuándo es ni qué se espera que diga. Entonces lo deja para después.</p>
+    <p>Lo que destraba es pedir algo concreto, en un solo lugar y con una fecha.</p>
+    <h3>1. Acordá las reglas antes del primer posteo</h3>
+    <p>Quién aprueba (una sola persona), en cuánto tiempo, cuántas rondas de cambios hay y qué pasa si no contesta. Cuatro renglones en tu propuesta te ahorran la discusión del mes tres.</p>
+    <h3>2. Aprobá los temas primero y los textos después</h3>
+    <p>Mandá la lista de temas del mes. Se lee en dos minutos y evita reescribir un posteo entero porque "de eso mejor no hablemos".</p>
+    <h3>3. Mandá todo junto, no de a uno</h3>
+    <p>Un envío por mes o por quincena. El cliente se sienta una vez, y vos hacés el seguimiento una sola vez.</p>
+    <h3>4. Mostralo como se va a ver</h3>
+    <p>Texto, imagen, red y fecha en el mismo lugar. Si tiene que abrir una planilla para el texto y una carpeta para la foto, no lo va a revisar.</p>
+    <h3>5. Pedí un sí o un cambio, por posteo</h3>
+    <p>"¿Qué te parece?" trae opiniones. "¿Lo aprobás o cambiarías algo?" trae respuestas.</p>
+    <h3>6. Guardá qué se aprobó y cuándo</h3>
+    <p>No para discutir. Para que, si aparece un precio viejo publicado, puedan ver los dos en qué paso se escapó.</p>
+  </div></section>
+
+  <section class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Los plazos, en una tabla</h2>
+    <div class="rc-tabla"><table>
+      <thead><tr><th scope="col">Cuándo</th><th scope="col">Qué pasa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">14 días antes</th><td>Mandás la lista de temas</td></tr>
+        <tr><th scope="row">7 días antes</th><td>Mandás los posteos completos</td></tr>
+        <tr><th scope="row">5 días antes</th><td>Un solo recordatorio</td></tr>
+        <tr><th scope="row">4 días antes</th><td>Cierra la revisión y empezás los cambios</td></tr>
+        <tr><th scope="row">2 días antes</th><td>Queda todo aprobado</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Siempre contando desde el primer posteo del envío.</p>
+  </section>
+
+  <section class="rc-blanco"><div class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Tres mensajes para copiar</h2>
+    {[['Para mandar el contenido', envio], ['Para recordar, una sola vez', recordar], ['Cuando la respuesta es "no me convence"', cambio]].map(([t, m], i) => (
+      <Fragment><h3>{t}</h3><p class="rc-msj" id={`msj-${i}`}>{m}</p><button type="button" class="rc-copiar" data-copia={`msj-${i}`} aria-label={`Copiar el mensaje: ${t}`}>Copiar</button></Fragment>
+    ))}
+  </div></section>
+
+  <section class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Cuando ya son varios clientes</h2>
+    <p>Con uno o dos, una planilla ordenada alcanza. Con cinco, el trabajo pasa a ser acordarte de quién contestó qué.</p>
+    <p class="rc-nota">En Manny le compartís un link a tu cliente y desde ahí aprueba, pide un cambio o te manda un pedido. No necesita crear un usuario. <a href="/#cliente">Mirá lo que ve tu cliente</a>.</p>
+  </section>
+</Recurso>
+
+<script>import '../../scripts/copiar';</script>

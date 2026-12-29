@@ -30,7 +30,7 @@ const mes = [
         <path pathLength="1" stroke-width="60" d="M62 535C76 430 120 330 185 258C240 195 320 168 400 168C490 170 550 225 602 308"/>
       </g></mask></defs>
       <image id="arcos" href="/assets/arcos.webp" width="681" height="788" mask="url(#pincel)"/>
-      <image href="/assets/figura.webp" width="681" height="788"/>
+      <image href="/assets/figura.webp" width="681" height="788" fetchpriority="high"/>
     </svg>
     <div class="chip ma chip-mes" aria-hidden="true">
       <p><small>Diciembre</small><span class="mgrid">{mes.map((v) => <i class={v === 2 ? 'si' : v === 0 ? 'no' : undefined} />)}</span><b>12 posteos planificados</b></p>

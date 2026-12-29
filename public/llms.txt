@@ -1,55 +1,46 @@
 # Manny
 
-> Manny es la torre de control para agencias creativas, estudios de contenido y freelancers que manejan varios clientes: ordena el perfil de cada marca, el calendario, las aprobaciones y los pedidos a diseño en un solo lugar. El equipo decide; Manny propone y ordena.
+> Manny ayuda a emprendedores y pymes a llevar las redes de su negocio: contás cómo es tu negocio y Manny lo convierte en ideas, calendarios y textos para tus posteos. Vos elegís, cambiás y aprobás todo. También sirve a community managers que necesitan que sus clientes aprueben el contenido desde un link.
 
 ## Estado
 
-Acceso guiado. En https://manny.tools se pide acceso (el equipo escribe para coordinar el alta y ayudar a cargar las primeras marcas) o una demo en vivo.
-
-## Precio
-
-Por marca activa, no por usuario: US$15 por marca al mes de la 1 a la 4, US$10 desde la quinta. A partir de 20 marcas, se conversa. Usuarios ilimitados y todas las funciones. Una marca pausada sale del plan sin perder su perfil.
-
-## Cómo se empieza
-
-Sin implementación ni consultores: se carga el primer cliente y se arranca el mismo día. Tres pasos:
-
-1. **Carga el perfil del cliente.** Se suben las notas de reunión, los lineamientos de la marca y lo que ya haya; Manny los estructura en un perfil vivo.
-2. **Arma la campaña y su calendario.** Manny propone direcciones a partir del perfil; el equipo elige, edita y aprueba el plan.
-3. **Comparte y produce.** El cliente aprueba con un link y los pedidos salen armados a diseño. Todo queda registrado.
-
-## Qué resuelve
-
-El cuello de botella de una agencia no es la creatividad: es la coordinación. El trabajo de cada cliente vive disperso en cinco herramientas que no se hablan, y el estado real de cada cuenta hay que reconstruirlo de memoria. Manny lo ordena en un solo lugar: se ve qué se propuso, qué espera aprobación y qué está en producción, para todas las cuentas a la vez.
+Acceso guiado: se pide en [manny.tools](https://manny.tools/#acceso) y escribimos para ayudar a cargar el perfil del negocio. También se puede pedir una demo en vivo.
 
 ## Para quién es
 
-- Agencias creativas que coordinan la producción de varios clientes en paralelo.
-- Estudios de contenido y diseño con el trabajo fragmentado entre cinco o más herramientas.
-- Freelancers y community managers que manejan varias cuentas y hoy improvisan el flujo con Asana, Drive y chats.
+- Emprendedores y pymes que manejan las redes de su propio negocio.
+- Community managers que llevan el contenido de otros negocios y necesitan que sus clientes lo revisen y aprueben.
 
 ## Cómo funciona
 
-- **El contexto no se pierde.** El perfil de cada marca vive en un solo lugar y se afina con cada pieza aprobada. El equipo arranca cada día con toda la información que necesita.
-- **Una campaña, todos los canales.** La campaña se piensa una vez y Manny la baja a cada canal con su formato y su tono: el post de Instagram, el artículo de LinkedIn, el mail. Es omnicanalidad de producción y contexto, no de publicación: Manny no programa ni publica en redes.
-- **El feedback del cliente, en un mismo lugar.** La agencia comparte el calendario o las piezas con un link. El cliente mira, comenta y aprueba en cualquier momento; todo queda registrado y trazable.
-- **El pedido a diseño lo arma Manny.** Del calendario aprobado sale el pedido completo: textos finales, formatos por canal, referencias y contexto de marca. El diseñador no cambia de herramienta: recibe todo junto y listo para arrancar.
+1. **Perfil de tu negocio.** Qué hacés, cómo hablás y a quién le hablás.
+2. **Calendario.** Manny propone un mes de posteos a partir de ese perfil.
+3. **Textos.** Cada posteo llega con su texto. Se edita o se descarta.
+4. **Aprobación.** Nada queda listo sin el sí de la persona. Si hay un cliente, aprueba desde un link.
 
-## Posicionamiento
+## Qué no hace
 
-- **Las decisiones son del equipo.** Manny propone, ordena y prepara. El equipo elige, edita y aprueba. Lo contrario del "se hace solo" de otras herramientas.
-- **La AI es invisible.** El sujeto siempre es Manny y el equipo, no "la AI". Manny no se vende como "potenciado por inteligencia artificial": se vende como el sistema que hace que la información del cliente deje de perderse.
-- **La torre de control es la categoría.** No es una herramienta de diseño, ni un publicador de redes, ni un CRM: es el lugar central desde donde la agencia maneja todas sus cuentas.
+- No genera imágenes.
+- No publica en las redes ni se conecta con Instagram.
+- No muestra métricas ni promete resultados de venta.
 
-## Glosario interno
+## Recursos gratuitos
 
-- **Pieza**: una unidad de contenido publicable (post, story, reel, mail). Manny no usa "lote" ni "batch" en comunicación externa.
-- **Perfil del cliente**: la memoria viva de cada marca (identidad, tono, audiencia, restricciones, lo que funcionó). Se enriquece con cada pieza aprobada y mejora la fidelidad de futuras propuestas.
-- **Pedido a diseño**: lo que recibe el diseñador para producir: textos finales, formatos por canal, referencias y contexto de marca.
-- **Agencia creativa** (no "agencia de marketing"): Manny no cubre paid media ni performance.
+- [Calendario 2027 de Argentina](https://manny.tools/calendario-2027/): feriados, fechas comerciales y una idea de posteo para cada una. Se descarga en [.ics](https://manny.tools/descargas/calendario-2027-argentina.ics) y [.csv](https://manny.tools/descargas/calendario-2027-argentina.csv).
+- [Ideas de posteos por rubro](https://manny.tools/ideas-de-posteos/): generador de ideas y textos de ejemplo.
+- [Panadería y pastelería](https://manny.tools/ideas-de-posteos/panaderia-pasteleria/)
+- [Peluquería y barbería](https://manny.tools/ideas-de-posteos/peluqueria-barberia/)
+- [Gimnasio, pilates y yoga](https://manny.tools/ideas-de-posteos/gimnasio-pilates-yoga/)
+- [Cafetería y restaurante](https://manny.tools/ideas-de-posteos/cafeteria-restaurante/)
+- [Tienda de ropa](https://manny.tools/ideas-de-posteos/tienda-de-ropa/)
+- [Estética y uñas](https://manny.tools/ideas-de-posteos/estetica-unas/)
+- [Veterinaria y pet shop](https://manny.tools/ideas-de-posteos/veterinaria-petshop/)
+- [Inmobiliaria](https://manny.tools/ideas-de-posteos/inmobiliaria/)
+- [Cómo armar un calendario de contenido](https://manny.tools/guias/calendario-de-contenido/): guía en seis pasos con planilla.
+- [Cómo aprobar contenido con tus clientes](https://manny.tools/guias/aprobar-contenido-con-clientes/): proceso, plazos y mensajes para community managers.
 
 ## Links
 
-- Sitio: https://manny.tools
-- Aplicación: https://app.manny.tools
-- LinkedIn: https://www.linkedin.com/company/somosmanny
+- [Sitio](https://manny.tools/)
+- [LinkedIn](https://www.linkedin.com/company/somosmanny)
+- [Instagram](https://www.instagram.com/somos.manny/)

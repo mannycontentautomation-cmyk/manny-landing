@@ -1,0 +1,86 @@
+---
+import Recurso from '../layouts/Recurso.astro';
+import { fechas, mesesN, diaSemana } from '../data/fechas2027';
+const nombreT = { feriado: 'Feriado', comercial: 'Comercial', tema: 'Para contar algo' };
+const meses = mesesN.map((n, i) => ({ n, id: n.toLowerCase(), fs: fechas.filter((f) => Number(f.d.slice(5, 7)) === i + 1) }));
+const dia = (d: string) => Number(d.slice(8));
+const faqs: [string, string][] = [
+  ['¿Cuántos feriados hay en 2027 en Argentina?', 'Son 16 feriados nacionales: 12 inamovibles y 4 trasladables. A esos se pueden sumar días no laborables con fines turísticos, que el Gobierno define por decreto. Al 29 de diciembre de 2026 no encontramos publicado el decreto con los de 2027.'],
+  ['¿Cuándo es el Día de la Madre 2027 en Argentina?', 'El domingo 17 de octubre de 2027. Siempre es el tercer domingo de octubre.'],
+  ['¿Cuándo es el Día del Padre 2027?', 'El domingo 20 de junio de 2027. Ese año coincide con el Día de la Bandera, y el lunes 21 es feriado por Güemes.'],
+  ['¿Cuándo es el Día del Niño 2027?', 'El domingo 15 de agosto de 2027, si se mantiene la costumbre del tercer domingo de agosto. El lunes 16 es feriado por San Martín.'],
+  ['¿Cuándo son el Hot Sale y el CyberMonday 2027?', 'Todavía no hay fecha oficial. Las anuncia la Cámara Argentina de Comercio Electrónico. En 2025 y 2026, el Hot Sale fue la segunda semana de mayo y el CyberMonday, la primera de noviembre.'],
+  ['¿Con cuánto tiempo conviene preparar una fecha comercial?', 'Tres semanas alcanzan para la mayoría de los negocios chicos: una para decidir qué vas a ofrecer, una para fotos y textos, y una para publicar antes del día.'],
+];
+const dataset = { '@type': 'Dataset', name: 'Calendario 2027 de Argentina para redes: feriados y fechas comerciales', description: 'Feriados nacionales, fechas comerciales y temáticas de Argentina en 2027, con una idea de posteo para cada una.', license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, temporalCoverage: '2027-01-01/2027-12-31', spatialCoverage: 'Argentina', creator: { '@id': 'https://manny.tools/#organization' }, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://manny.tools/descargas/calendario-2027-argentina.csv' }, { '@type': 'DataDownload', encodingFormat: 'text/calendar', contentUrl: 'https://manny.tools/descargas/calendario-2027-argentina.ics' }] };
+---
+
+<Recurso slug="calendario-2027" nombre="Calendario 2027" ojo="Gratis, para Argentina"
+  title="Calendario 2027 Argentina: feriados y fechas comerciales para redes"
+  description={`${fechas.length} fechas de 2027 en Argentina: feriados, fechas comerciales y una idea de posteo para cada una. Descargalo gratis para Google Calendar o Excel.`}
+  h1="Calendario 2027 para" it="saber qué publicar."
+  lead="Los feriados de Argentina, las fechas comerciales y una idea de posteo para cada una. Miralo acá o llevátelo a tu calendario."
+  faqs={faqs} schema={[dataset]}>
+  <Fragment slot="cab">
+    <div class="rc-acc">
+      <a class="btn primary" href="/descargas/calendario-2027-argentina.ics" download>Sumalo a tu calendario</a>
+      <a class="btn ghost" href="/descargas/calendario-2027-argentina.csv" download>Descargá la planilla</a>
+    </div>
+    <p class="cap">El primero abre en Google Calendar, Apple y Outlook. La planilla, en Excel y Google Sheets. No te pedimos el mail.</p>
+    <nav class="rc-indice" aria-label="Meses">{meses.map((m) => <a href={`#${m.id}`}>{m.n}</a>)}</nav>
+  </Fragment>
+
+  <div class="rc-filtro" role="group" aria-label="Qué fechas mostrar"><div class="wrap">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="feriado" aria-pressed="false">Feriados</button>
+    <button type="button" data-f="comercial" aria-pressed="false">Comerciales</button>
+    <button type="button" data-f="tema" aria-pressed="false">Para contar algo</button>
+    <span class="sr-only" id="rc-cuantas" aria-live="polite"></span>
+  </div></div>
+
+  <div class="wrap" id="rc-meses">
+    {meses.map((m) => (
+      <section class="rc-mes" id={m.id} aria-labelledby={`t-${m.id}`}>
+        <h2 id={`t-${m.id}`} class="serif dm">{m.n} <span class="sr-only">2027</span></h2>
+        <ul>{m.fs.map((f) => (
+          <li class="rc-fecha" data-t={f.fer ? 'feriado comercial' : f.t}>
+            <time datetime={f.d}>{dia(f.d)}{f.hasta && ` y ${dia(f.hasta)}`}<small>{f.conf ? 'aprox.' : f.hasta ? `${diaSemana(f.d)} y ${diaSemana(f.hasta)}` : diaSemana(f.d)}</small></time>
+            <div>
+              <h3>{f.n} <span class={`rc-tag ${f.t}`}>{f.nota?.startsWith('Día no laborable') ? 'No laborable' : nombreT[f.t]}</span>{f.fer && <span class="rc-tag feriado">Feriado</span>}{f.conf && <span class="rc-tag conf">A confirmar</span>}</h3>
+              <p>{f.idea}</p>
+              {f.nota && <p class="cap">{f.nota}</p>}
+            </div>
+          </li>
+        ))}</ul>
+      </section>
+    ))}
+  </div>
+
+  <section class="rc-blanco"><div class="wrap rc-sec rc-col">
+    <h2 class="serif dm">Cómo usarlo sin publicar por publicar</h2>
+    <p>No hace falta saludar en todas las fechas. Una panadería no tiene mucho que decir en el Hot Sale, y una tienda de ropa puede dejar pasar el Día del Panadero.</p>
+    <ul class="rc-lista">
+      <li><b>Marcá las cuatro o cinco que de verdad mueven tu negocio.</b> Esas llevan preparación: ofertas, encargos, horarios.</li>
+      <li><b>Sumá una por mes para contar algo tuyo.</b> El Día del Mate o el de las Pymes sirven para mostrar quién está detrás.</li>
+      <li><b>Avisá los horarios en todos los feriados.</b> Es el posteo más simple y el que más se busca.</li>
+      <li><b>En las fechas de memoria, no vendas.</b> El 24 de marzo y el 2 de abril no son para promociones.</li>
+    </ul>
+    <p>Si querés pasar de las fechas a un mes completo, seguí con <a href="/guias/calendario-de-contenido/">cómo armar un calendario de contenido</a>. Y si te faltan temas para los días comunes, tenés <a href="/ideas-de-posteos/">ideas de posteos por rubro</a>.</p>
+    <h3>De dónde salen las fechas</h3>
+    <p>Los feriados siguen la <a href="https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835" rel="noopener">Ley 27.399</a>, que define cuáles son y cuándo se trasladan. Las fechas marcadas "a confirmar" dependen de un anuncio oficial. Última revisión: 29 de diciembre de 2026.</p>
+    <p>Podés usar y compartir este calendario. Te pedimos que cites la fuente con un link a esta página.</p>
+  </div></section>
+</Recurso>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.rc-filtro button');
+  const items = document.querySelectorAll<HTMLElement>('.rc-fecha');
+  const cuantas = document.getElementById('rc-cuantas')!;
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    items.forEach((i) => { i.hidden = b.dataset.f !== 'todas' && !i.dataset.t!.split(' ').includes(b.dataset.f!); if (!i.hidden) n++; });
+    document.querySelectorAll<HTMLElement>('.rc-mes').forEach((m) => { m.hidden = !m.querySelector('.rc-fecha:not([hidden])'); });
+    cuantas.textContent = `${n} fechas`;
+  }));
+</script>

@@ -545,6 +545,9 @@ select.in { appearance: none; -webkit-appearance: none; padding-right: 44px; bac
 /* Footer: © + redes. (El artifact trae un wordmark gigante; se sacó a pedido.) */
 .footer { background: var(--sunken); border-top: 1px solid var(--line); padding-block: 16px max(16px, env(safe-area-inset-bottom, 0px)); }
 .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+.rc-pie { display: flex; flex-wrap: wrap; gap: 0 32px; padding-bottom: 8px; font-size: 15px; line-height: 20px; }
+.rc-pie a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.rc-pie a:hover { color: var(--brand); }
 .redes { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .pie a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
 .pie a:hover { color: var(--ink); }

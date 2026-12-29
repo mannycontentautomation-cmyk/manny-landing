@@ -1,0 +1,55 @@
+---
+import Recurso from '../../layouts/Recurso.astro';
+import { planMes } from '../../data/planMes';
+const faqs: [string, string][] = [
+  ['¿Qué es un calendario de contenido?', 'Es una lista de lo que vas a publicar, con fecha, tema y formato. Puede ser una planilla, un cuaderno o una hoja en la heladera. Sirve para decidir una vez por mes en lugar de todos los días.'],
+  ['¿Qué tiene que tener?', 'Fecha, para qué es el posteo, tema, formato, qué falta conseguir y en qué estado está. Con esas seis columnas alcanza.'],
+  ['¿Con cuánta anticipación lo armo?', 'Un mes es una buena medida para un negocio chico. Más lejos cambia todo. Más cerca, terminás corriendo.'],
+  ['¿Y si pasa algo que no estaba planeado?', 'Mejor. Publicalo y corré lo que tenías para otro día. El calendario está para que nunca tengas las manos vacías, no para obligarte.'],
+];
+---
+
+<Recurso slug="calendario-de-contenido" nombre="Calendario de contenido" ojo="Guía con planilla"
+  title="Cómo armar un calendario de contenido para tu negocio (con planilla)"
+  description="Armá un mes de posteos en seis pasos: cuántos, de qué temas, con qué fotos y cuándo. Con un mes de ejemplo completo y una planilla gratis para copiar."
+  h1="Cómo armar un calendario de contenido" it="para tu negocio."
+  lead="Seis pasos para sentarte una vez y dejar resuelto el mes. Con un ejemplo completo y una planilla para llenar con lo tuyo."
+  faqs={faqs}>
+  <Fragment slot="cab"><div class="rc-acc"><a class="btn primary" href="/descargas/plantilla-calendario-de-contenido.csv" download>Descargá la planilla</a></div><p class="cap">Abre en Excel y Google Sheets. No te pedimos el mail.</p></Fragment>
+
+  <section class="rc-blanco"><div class="wrap rc-sec rc-col">
+    <h2 class="serif dm">El mes, en seis pasos</h2>
+    <h3>1. Decidí cuántos posteos podés sostener</h3>
+    <p>No cuántos te gustaría. Pensá en tu peor semana del mes y elegí un número que también entre ahí. Si son dos, son dos. Ocho posteos publicados valen más que veinte planificados.</p>
+    <h3>2. Anotá primero lo que ya tiene fecha</h3>
+    <p>Feriados con horario especial, fechas comerciales, un producto que entra, tus vacaciones. En el <a href="/calendario-2027/">calendario 2027</a> tenés las de Argentina. Las que mueven tu negocio llevan más de un posteo: uno para avisar, uno para los encargos y uno para los horarios.</p>
+    <h3>3. Completá con temas distintos entre sí</h3>
+    <p>Alterná cinco tipos: mostrar el oficio, contar un producto, presentarte, responder una pregunta y preparar una fecha. Si dos seguidos son del mismo tipo, cambiá uno. Si te faltan temas, mirá las <a href="/ideas-de-posteos/">ideas por rubro</a>.</p>
+    <h3>4. Elegí el formato según lo que querés mostrar</h3>
+    <p>Lo que se mueve va en video corto. Lo que se explica por pasos, en carrusel. Lo que se mira, en una foto. Lo que vence hoy, en una historia.</p>
+    <h3>5. Anotá qué te falta para cada uno</h3>
+    <p>Una foto, un precio, el permiso de alguien. Es la columna que más se olvida y la que hace que un posteo no salga. Después juntá las fotos y sacalas todas en una misma tarde.</p>
+    <h3>6. Escribí los textos de una sentada</h3>
+    <p>Una idea por posteo, como se lo contarías a alguien en el mostrador. Leelo en voz alta. Si no lo dirías así, cambialo.</p>
+  </div></section>
+
+  <section class="wrap rc-sec" aria-labelledby="t-ej">
+    <h2 id="t-ej" class="serif dm">Un mes de ejemplo</h2>
+    <div class="rc-tabla ancha" tabindex="0" role="region" aria-label="Mes de ejemplo"><table>
+      <caption class="cap">Marzo de 2027 en una panadería, con ocho posteos. Pascua cae el 28 y ordena la mitad del mes.</caption>
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Para qué</th><th scope="col">Tema</th><th scope="col">Formato</th><th scope="col">Qué falta</th></tr></thead>
+      <tbody>{planMes.map(([d, ...c]) => <tr><th scope="row">{d}</th>{c.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap rc-sec rc-col" style="padding-top: 0">
+    <h2 class="serif dm">Errores que hacen que se abandone</h2>
+    <ul class="rc-lista">
+      <li><b>Planificar un posteo por día.</b> A la segunda semana se corta, y volver cuesta más que empezar.</li>
+      <li><b>Anotar temas sueltos.</b> "Producto" no es un tema. "Por qué este pan dura más" sí lo es.</li>
+      <li><b>Dejar la foto para el mismo día.</b> Es lo que más atrasa.</li>
+      <li><b>Guardar las ideas en cinco lugares.</b> Elegí uno solo, aunque sea una nota en el celular.</li>
+    </ul>
+    <p class="rc-nota">Si querés que el mes ya venga propuesto, eso es lo que hace Manny: cargás el perfil de tu negocio, te propone un calendario y los textos, y vos elegís, cambiás y descartás. <a href="/#como">Mirá cómo funciona</a>.</p>
+  </section>
+</Recurso>

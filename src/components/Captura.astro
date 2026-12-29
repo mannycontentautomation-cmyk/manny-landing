@@ -1,0 +1,66 @@
+---
+// Formulario corto al pie de cada recurso. Mismo endpoint y mismos campos que
+// Acceso.astro (negocio viaja como `agencia`, para quién como `marcas`).
+interface Props { slug: string; otros?: boolean; }
+const { slug, otros = false } = Astro.props;
+const [titulo, it, texto, ver] = otros
+  ? ['Tu cliente aprueba', 'desde un link.', 'Con Manny le compartís los posteos y desde ahí los aprueba, pide un cambio o te manda un pedido.', '/#cliente']
+  : ['Manny te ayuda a', 'contarlo.', 'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes. Vos elegís qué sale.', '/#como'];
+---
+
+<section class="rc-cap" aria-labelledby="t-cap"><div class="wrap">
+  <div>
+    <h2 id="t-cap" class="serif dm">{titulo} <span class="it">{it}</span></h2>
+    <p class="lead">{texto}</p>
+    <p class="cap"><a href={ver}>Mirá cómo funciona</a></p>
+  </div>
+  <form id="rc-form" data-slug={slug} novalidate>
+    <div class="campo"><label for="rc-email">Email</label><input class="in" id="rc-email" name="email" type="email" autocomplete="email" required aria-describedby="rc-estado"></div>
+    <div class="campo"><label for="rc-negocio">Nombre de tu negocio <span class="rc-op">(si querés)</span></label><input class="in" id="rc-negocio" name="agencia" autocomplete="organization"></div>
+    <div class="campo"><label for="rc-para">¿Para quién es?</label><select class="in" id="rc-para" name="marcas"><option value="propio">Mi propio negocio</option><option value="otros" selected={otros}>Llevo el contenido de otros</option></select></div>
+    <button class="btn primary" type="submit">Pedí acceso</button>
+    <p class="cap" id="rc-estado" aria-live="polite">El acceso es guiado. Te escribimos para ayudarte a cargar el perfil de tu negocio.</p>
+  </form>
+</div></section>
+
+<script>
+  import { fuente } from '../scripts/origen';
+  const form = document.getElementById('rc-form') as HTMLFormElement;
+  const email = document.getElementById('rc-email') as HTMLInputElement;
+  const negocio = document.getElementById('rc-negocio') as HTMLInputElement;
+  const para = document.getElementById('rc-para') as HTMLSelectElement;
+  const estado = document.getElementById('rc-estado')!;
+  const boton = form.querySelector('button')!;
+  const decir = (t: string, k = '') => { estado.className = `cap ${k}`.trim(); estado.textContent = t; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = !!email.value && email.checkValidity();
+    email.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { decir('Falta un email válido para poder escribirte.', 'err'); email.focus(); return; }
+    const dir = email.value.trim();
+    boton.disabled = true;
+    decir('Enviando...');
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: dir,
+          agencia: negocio.value.trim(),
+          marcas: para.options[para.selectedIndex].text,
+          intent: 'waitlist',
+          source: fuente(`rec:${form.dataset.slug}`),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'request_failed');
+      decir(data.alreadySignedUp ? 'Ya teníamos tu pedido. Te escribimos pronto.' : `Listo. Te escribimos a ${dir} para ayudarte a cargar tu negocio.`, 'ok');
+      form.reset();
+    } catch (err) {
+      decir(err instanceof Error && err.message === 'invalid_email'
+        ? 'Ese email no parece válido. Revisalo y probá de nuevo.'
+        : 'No pudimos enviar tu pedido. Probá de nuevo en un momento.', 'err');
+    } finally { boton.disabled = false; }
+  });
+</script>

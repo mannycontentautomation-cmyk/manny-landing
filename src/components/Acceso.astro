@@ -23,6 +23,7 @@
 </div></section>
 
 <script>
+  import { fuente } from '../scripts/origen';
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const form = $<HTMLFormElement>('form');
   const fA = $<HTMLInputElement>('f-agencia'), fN = $<HTMLInputElement>('f-nombre');
@@ -55,7 +56,7 @@
           agencia: fA.value.trim(),
           marcas: fC.options[fC.selectedIndex].text,
           intent: demo ? 'demo' : 'waitlist',
-          source: `acceso:${via}`,
+          source: fuente(`acceso:${via}`),
         }),
       });
       const data = await res.json().catch(() => ({}));

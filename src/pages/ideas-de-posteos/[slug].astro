@@ -1,0 +1,53 @@
+---
+import Recurso from '../../layouts/Recurso.astro';
+import { rubros, tipos, type Rubro, type Tipo } from '../../data/rubros';
+export const getStaticPaths = () => rubros.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+const { r } = Astro.props as { r: Rubro };
+const claves = Object.keys(tipos) as Tipo[];
+const total = claves.reduce((n, k) => n + r.ideas[k].length, 0);
+const vecinos = rubros.filter((x) => x.slug !== r.slug);
+---
+
+<Recurso slug={r.slug} nombre={r.nombre} ojo={`${total} ideas y ${r.ejemplos.length} textos`}
+  migas={[['Recursos', '/recursos/'], ['Ideas de posteos', '/ideas-de-posteos/']]}
+  title={`Qué publicar en Instagram: ${total} ideas para ${r.nombre.toLowerCase()}`} description={r.desc} h1={r.titulo} lead={r.intro[0]} faqs={r.faqs}>
+  <section class="wrap rc-col" style="padding-bottom: 56px"><p>{r.intro[1]}</p></section>
+
+  <section class="wrap rc-sec" aria-labelledby="t-ideas" style="padding-top: 0">
+    <h2 id="t-ideas" class="serif dm">{total} ideas de posteos</h2>
+    <div class="rc-tipos">{claves.map((k) => (
+      <div><h3>{tipos[k].n}</h3><p class="cap">{tipos[k].q}</p><ul>{r.ideas[k].map((i) => <li>{i}</li>)}</ul></div>
+    ))}</div>
+  </section>
+
+  <section class="rc-blanco" aria-labelledby="t-ej"><div class="wrap rc-sec">
+    <h2 id="t-ej" class="serif dm">Tres textos para copiar y cambiar</h2>
+    <p class="cap">Son ejemplos. Cambiá los datos por los tuyos antes de publicar.</p>
+    <div class="rc-ej">{r.ejemplos.map((e, i) => (
+      <article>
+        <h3>{e.t} <span class="rc-tag">{e.red}</span></h3>
+        <p id={`ej-${i}`}>{e.texto}</p>
+        <button type="button" class="rc-copiar" data-copia={`ej-${i}`} aria-label={`Copiar el texto: ${e.t}`}>Copiar</button>
+        <p class="cap rc-foto">La foto: {e.foto}</p>
+      </article>
+    ))}</div>
+  </div></section>
+
+  <section class="wrap rc-sec rc-col" aria-labelledby="t-sem">
+    <h2 id="t-sem" class="serif dm">Una semana armada</h2>
+    <div class="rc-tabla"><table>
+      <thead><tr><th scope="col">Día</th><th scope="col">Posteo</th></tr></thead>
+      <tbody>{r.semana.map(([d, t]) => <tr><th scope="row">{d}</th><td>{t}</td></tr>)}</tbody>
+    </table></div>
+    <p>Tres posteos distintos entre sí: ninguno vende directamente y los tres hablan de vos. Para armar el mes entero, seguí con <a href="/guias/calendario-de-contenido/">la guía del calendario de contenido</a> y anotá las fechas del <a href="/calendario-2027/">calendario 2027</a>.</p>
+    <h3>Lo que conviene evitar</h3>
+    <ul class="rc-lista">{r.evitar.map((e) => <li>{e}</li>)}</ul>
+  </section>
+
+  <section class="wrap rc-sec rc-col" aria-labelledby="t-otros" style="padding-top: 0">
+    <h2 id="t-otros" class="serif h">Ideas para otros rubros</h2>
+    <p class="rc-indice">{vecinos.map((v) => <a href={`/ideas-de-posteos/${v.slug}/`}>{v.nombre}</a>)}</p>
+  </section>
+</Recurso>
+
+<script>import '../../scripts/copiar';</script>

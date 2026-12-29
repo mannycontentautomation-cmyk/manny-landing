@@ -1,10 +1,12 @@
 ---
 // Nav: barra de papel a lo ancho. Se esconde al bajar y vuelve al subir.
+// Fuera de la home los links vuelven a sus secciones.
+const base = Astro.url.pathname === '/' ? '' : '/';
 ---
 
 <header class="nav" id="nav"><nav class="wrap" aria-label="Principal">
-  <a class="logo" href="#inicio" aria-label="Manny, inicio"><img src="/assets/manny-mark-blue.svg" alt="" width="28" height="28"><img src="/assets/manny-word-black.svg" alt="" width="80" height="24"></a>
-  <a class="l" href="#como">Cómo funciona</a><a class="btn primary" href="#acceso" data-cta="nav">Pedí acceso</a>
+  <a class="logo" href={base || '#inicio'} aria-label="Manny, inicio"><img src="/assets/manny-mark-blue.svg" alt="" width="28" height="28"><img src="/assets/manny-word-black.svg" alt="" width="80" height="24"></a>
+  <a class="l" href={`${base}#como`}>Cómo funciona</a><a class="btn primary" href={`${base}#acceso`} data-cta="nav">Pedí acceso</a>
 </nav></header>
 
 <script>

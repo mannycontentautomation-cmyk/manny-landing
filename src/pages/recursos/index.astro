@@ -1,0 +1,18 @@
+---
+import Recurso from '../../layouts/Recurso.astro';
+import { recursos, deRubros } from '../../data/recursos';
+---
+
+<Recurso slug="recursos" nombre="Recursos" migas={[]} articulo={false} ojo="Gratis"
+  title="Recursos para las redes de tu negocio | Manny"
+  description="Calendario 2027 de Argentina, ideas de posteos por rubro y guías con planillas y mensajes para copiar. Gratis y sin registro."
+  h1="Para que no te falte" it="qué contar."
+  lead="Calendarios, ideas y guías para llevar las redes de tu negocio. Gratis y sin registrarte.">
+  <section class="wrap rc-sec" style="padding-top: 0" aria-label="Guías y herramientas">
+    <ul class="rc-mas dos">{recursos.map((r) => <li><a href={r.url}><b>{r.titulo}</b><span>{r.desc}</span></a></li>)}</ul>
+  </section>
+  <section class="wrap rc-sec" style="padding-top: 0" aria-labelledby="t-r">
+    <h2 id="t-r" class="serif dm">Ideas para tu rubro</h2>
+    <ul class="rc-mas">{deRubros.map((r) => <li><a href={r.url}><b>{r.corto}</b><span>{r.desc}</span></a></li>)}</ul>
+  </section>
+</Recurso>

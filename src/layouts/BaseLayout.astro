@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/app.css';
 import Analytics from '@vercel/analytics/astro';
@@ -7,12 +8,21 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogAlt?: string;
+  tipo?: 'website' | 'article';
+  /** Nodos extra de JSON-LD (Article, BreadcrumbList, FAQPage...) */
+  schema?: object[];
+  noindex?: boolean;
 }
 
 const {
   title = 'Manny · Vos construís tu negocio. Manny te ayuda a contarlo.',
   description = 'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes.',
   ogImage = '/assets/og-emprendedores.jpg',
+  ogAlt = 'Vos construís tu negocio. Manny te ayuda a contarlo.',
+  tipo = 'website',
+  schema = [],
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,17 +39,19 @@ const jsonLd = {
       logo: `${siteURL}/logo.png`,
       description:
         'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes.',
-      sameAs: ['https://www.linkedin.com/company/somosmanny'],
+      sameAs: ['https://www.linkedin.com/company/somosmanny', 'https://www.instagram.com/somos.manny/'],
     },
     {
       '@type': 'WebSite',
       '@id': `${siteURL}/#website`,
       url: siteURL,
       name: 'Manny',
-      description,
+      description:
+        'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes.',
       inLanguage: 'es',
       publisher: { '@id': `${siteURL}/#organization` },
     },
+    ...schema,
   ],
 };
 ---
@@ -58,9 +70,9 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:site_name" content="Manny" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -68,7 +80,7 @@ const jsonLd = {
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vos construís tu negocio. Manny te ayuda a contarlo." />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content="es" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -78,12 +90,8 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..700,0..100,0..1;1,9..144,200..700,0..100,0..1&family=Instrument+Sans:wght@400..700&family=Geist:wght@400;500;600&display=swap"
-    />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
 
     {/* Vercel Web Analytics: el componente oficial detecta producción solo
         (no-op en dev) y carga el script de insights. Requiere tener Web
@@ -93,6 +101,9 @@ const jsonLd = {
   <body>
     <slot />
     <script>
+      import { anotarOrigen } from '../scripts/origen';
+      anotarOrigen();
+
       // Atribución de CTA: los links que anclan al form marcan por dónde
       // llegó el visitante; el submit del waitlist lo suma al `source`.
       document.querySelectorAll('[data-cta]').forEach((link) => {

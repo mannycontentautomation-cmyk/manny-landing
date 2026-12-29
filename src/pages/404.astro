@@ -1,0 +1,24 @@
+---
+import '../styles/recursos.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { recursos } from '../data/recursos';
+---
+
+<BaseLayout title="No encontramos esa página | Manny" description="La página que buscás no existe o cambió de lugar." noindex>
+  <div class="rc-page">
+    <Nav />
+    <main id="inicio">
+      <header class="wrap rc-cab" style="padding-top: 64px">
+        <h1 class="serif dl">Esta página <span class="it">no está.</span></h1>
+        <p class="lead">Puede que el link esté mal escrito o que haya cambiado de lugar.</p>
+        <div class="rc-acc"><a class="btn primary" href="/">Volvé al inicio</a></div>
+      </header>
+      <section class="wrap rc-sec" style="padding-top: 0" aria-label="Recursos">
+        <ul class="rc-mas dos">{recursos.map((r) => <li><a href={r.url}><b>{r.titulo}</b><span>{r.desc}</span></a></li>)}</ul>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
