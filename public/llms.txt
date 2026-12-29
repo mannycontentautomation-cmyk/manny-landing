@@ -1,6 +1,6 @@
 # Manny
 
-> Manny ayuda a emprendedores y pymes a llevar las redes de su negocio: contás cómo es tu negocio y Manny lo convierte en ideas, calendarios y textos para tus posteos. Vos elegís, cambiás y aprobás todo. También sirve a community managers que necesitan que sus clientes aprueben el contenido desde un link.
+> Manny ayuda a emprendedores y pymes a llevar las redes de su negocio: organiza y planifica el contenido a partir de lo que sabe de ese negocio, con ideas, calendario y textos para cada posteo. Vos elegís, cambiás y aprobás todo. También sirve a community managers que necesitan que sus clientes aprueben el contenido desde un link.
 
 ## Estado
 

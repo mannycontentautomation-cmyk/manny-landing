@@ -5,7 +5,7 @@ interface Props { slug: string; otros?: boolean; }
 const { slug, otros = false } = Astro.props;
 const [titulo, it, texto, ver] = otros
   ? ['Tu cliente aprueba', 'desde un link.', 'Con Manny le compartís los posteos y desde ahí los aprueba, pide un cambio o te manda un pedido.', '/#cliente']
-  : ['Manny te ayuda a', 'contarlo.', 'Contale de tu negocio y Manny lo convierte en ideas, calendarios y contenido para tus redes. Vos elegís qué sale.', '/#como'];
+  : ['Manny te ayuda a', 'contarlo.', 'Manny organiza y planifica el contenido para tus redes a partir de lo que sabe de tu negocio. Vos elegís qué sale.', '/#como'];
 ---
 
 <section class="rc-cap" aria-labelledby="t-cap"><div class="wrap">
